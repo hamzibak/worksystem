@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head><body>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=b899843b83"></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=07faf66870"></script>
 <title>업무관리 시스템</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,6 +170,7 @@ h3{margin:0;font-size:14px;font-weight:700}
 .dbody.swap{animation:fIn .18s ease-out}
 @keyframes fIn{from{opacity:0}to{opacity:1}}
 .drawer .back,.drawer .crumb{display:none}
+.pane-task{position:relative}#taskdr{display:none}#taskdr.on{display:block;position:absolute;inset:0;z-index:30;contain:layout paint;container:flow / inline-size;pointer-events:none}#taskdr>*{pointer-events:auto}#taskbody.dr-wide{padding-right:calc(clamp(480px,56%,780px) + 12px)}
 .drawer h1{font-size:20px}
 .scrim{display:none}
 @container flow (max-width:1149px){.scrim{display:block;position:fixed;inset:0;background:rgba(10,12,16,.38);z-index:39}}
@@ -500,7 +501,7 @@ button.t2grp{cursor:pointer}
     <div class="rside" id="rside"><div class="rtabs" id="rtabs"></div><div class="rpanes">
     <section class="pane pane-task" id="pane-task" aria-label="업무 정리">
       <div class="phd"><b>업무 정리</b><span class="mini">업무표 · 결재는 "지금 할 것" 맨 위</span></div>
-      <div class="pbody" id="taskbody"><div class="loading">불러오는 중...</div></div>
+      <div class="pbody" id="taskbody"><div class="loading">불러오는 중...</div></div><div id="taskdr"></div>
     </section>
     <section class="pane pane-flow" id="pane-flow" aria-label="전체 흐름">
       <nav class="side" aria-label="메뉴" id="side"></nav>
@@ -514,7 +515,7 @@ button.t2grp{cursor:pointer}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="./web.js?v=b899843b83"></script>
+<script src="./web.js?v=07faf66870"></script>
 
 <script>
 (() => {
@@ -984,7 +985,7 @@ function myProjMap(me, tasks){ const pids = [...new Set([...(S.people[me] && S.p
 const GUIDE_KEY = 'guideSeen';
 function guideSeen(){ try { return localStorage.getItem(GUIDE_KEY) === '1'; } catch (e) { return !!ui.guideDone; } }
 function guideCard(){ if (!ui.guideOn && guideSeen()) return '';
-  return `<section class="card guide" aria-label="사용법"><div class="between"><h2>처음 오셨나요? 이렇게 써요</h2><button class="btn big" data-act="guideOk">알겠어요</button></div><ol><li><b>1</b>${myworkOff() ? '승인·담당 정하기 같은 [결재]는 업무표 "지금 할 것" 맨 위에 쌓여요' : paneOn('task') && !isNarrow() ? '할 일은 내 업무 목록 "내가 처리할 것"에 쌓여요' : '할 일이 여기 쌓여요'}</li><li><b>2</b>${myworkOff() ? '줄을 누르면 프로젝트 흐름 화면에 그 일 화면이 열려요' : paneOn('task') && !isNarrow() ? '줄을 누르면 이 프로젝트 흐름 화면에 그 일 화면이 열려요' : '버튼을 누르면 그 일 화면이 열려요'}</li><li><b>3</b>${sampler ? (isNarrow() ? '모르면 AI 패널에 물어보세요 (맨 위 AI 버튼)' : '모르면 왼쪽 AI 대화창에 물어보세요') : '모르면 팀장에게 물어보세요'}</li></ol></section>`; }
+  return `<section class="card guide" aria-label="사용법"><div class="between"><h2>처음 오셨나요? 이렇게 써요</h2><button class="btn big" data-act="guideOk">알겠어요</button></div><ol><li><b>1</b>${myworkOff() ? '승인·담당 정하기 같은 [결재]는 업무표 "지금 할 것" 맨 위에 쌓여요' : paneOn('task') && !isNarrow() ? '할 일은 내 업무 목록 "내가 처리할 것"에 쌓여요' : '할 일이 여기 쌓여요'}</li><li><b>2</b>${myworkOff() ? '줄을 누르면 오른쪽에 그 일 상세창이 열려요' : paneOn('task') && !isNarrow() ? '줄을 누르면 이 프로젝트 흐름 화면에 그 일 화면이 열려요' : '버튼을 누르면 그 일 화면이 열려요'}</li><li><b>3</b>${sampler ? (isNarrow() ? '모르면 AI 패널에 물어보세요 (맨 위 AI 버튼)' : '모르면 왼쪽 AI 대화창에 물어보세요') : '모르면 팀장에게 물어보세요'}</li></ol></section>`; }
 function needReg(){ return header('', '내 정보 등록', '', '이 시스템을 쓰려면 부서와 직책을 먼저 등록해야 해요. 등록하면 내 업무, 승인 요청이 보입니다.') + regForm(); }
 function regForm(){ return `<section class="card" style="max-width:520px"><label class="f">부서<select id="rg-dept">${DEPTS.map(d => `<option>${d}</option>`).join('')}</select></label><label class="f">직책<select id="rg-role"><option value="member">팀원</option><option value="head">팀장</option><option value="dir">부서장 (부서에서 제일 높은 사람)</option><option value="ceo">대표</option></select></label><button class="btn" data-act="register">등록</button><span class="mini">부서와 직책은 나중에 "사람, 부서 설정"에서 바꿀 수 있어요.</span></section>`; }
 
@@ -1595,7 +1596,7 @@ function bgName(h){ const r = h || ''; let x;
   return { mywork: myworkOff() ? '프로젝트 현황' : '내 업무', problems:'문제점 보드', projects:'프로젝트 현황', products:'판매 제품' }[r] || '이전 화면'; }
 function drawerHtml(dr, body, enter, swap){
   const nb = (o, d) => o ? `<a class="btn sm ghost" href="#${o.h}" title="${d==='p'?'이전':'다음'} 항목">${d==='p' ? `‹ ${esc(o.t)}` : `${esc(o.t)} ›`}</a>` : `<span class="btn sm ghost" aria-disabled="true">${d==='p'?'‹':'›'}</span>`;
-  return `<div class="scrim" data-act="drawerClose"></div><aside class="drawer${enter?' enter':''}" id="drawer" role="dialog" aria-label="상세"><div class="dtop"><div class="between" style="flex-wrap:nowrap;align-items:flex-start"><nav class="dtrail" aria-label="위치">${dr.trail.filter(Boolean).join('<span class="sep">›</span>')}</nav><div class="row" style="gap:6px;flex-wrap:nowrap">${dr.pn ? nb(dr.prev,'p') + nb(dr.next,'n') : ''}<a class="dx" href="#${esc(ui.bg)}" title="${esc(ro(bgName(ui.bg)))} 돌아감">닫기 ✕</a></div></div>${dr.bar||''}</div><div class="dbody${swap?' swap':''}">${body}</div></aside>`;
+  return `<div class="scrim" data-act="drawerClose"></div><aside class="drawer${enter?' enter':''}" id="drawer" role="dialog" aria-label="상세"><div class="dtop"><div class="between" style="flex-wrap:nowrap;align-items:flex-start"><nav class="dtrail" aria-label="위치">${dr.trail.filter(Boolean).join('<span class="sep">›</span>')}</nav><div class="row" style="gap:6px;flex-wrap:nowrap">${dr.pn ? nb(dr.prev,'p') + nb(dr.next,'n') : ''}${ui.tdr ? '<button type="button" class="dx" data-act="drawerClose" title="상세창을 닫고 목록만 보기" style="font-family:inherit;cursor:pointer">닫기 ✕</button>' : `<a class="dx" href="#${esc(ui.bg)}" title="${esc(ro(bgName(ui.bg)))} 돌아감">닫기 ✕</a>`}</div></div>${dr.bar||''}</div><div class="dbody${swap?' swap':''}">${body}</div></aside>`;
 }
 let pending = false, lastRoute = '', lastBase = '';
 function schedule(){ if (pending) return; pending = true; requestAnimationFrame(async () => { pending = false; await render(); }); }
@@ -1606,8 +1607,9 @@ async function render(){
   if (loaded.size < COLS.length) { drawSide(r); drawTasks(); return; }
   if (user) { const uids = list('people').map(p => p.uid).filter(Boolean); if (uids.length) { try { profiles = await user.profiles(uids); } catch(e){} } }
   const keep = {}; let focus = null, selS = null, selE = null;
-  if (r === lastRoute) { main.querySelectorAll('input[id],select[id],textarea[id]').forEach(el => { if (el.type === 'file') return; if (!clearIds.has(el.id)) keep[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
-    const a = document.activeElement; if (a && a.id && main.contains(a)) { focus = a.id; try { selS = a.selectionStart; selE = a.selectionEnd; } catch(e){} } }
+  const td = document.getElementById('taskdr'); if (!paneOn('task') || isNarrow() || !isDrawer(r)) ui.tdr = false;
+  if (r === lastRoute) { [...main.querySelectorAll('input[id],select[id],textarea[id]'), ...td.querySelectorAll('input[id],select[id],textarea[id]')].forEach(el => { if (el.type === 'file') return; if (!clearIds.has(el.id)) keep[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
+    const a = document.activeElement; if (a && a.id && (main.contains(a) || td.contains(a))) { focus = a.id; try { selS = a.selectionStart; selE = a.selectionEnd; } catch(e){} } }
   if (r !== lastRoute) { ui.sfPl = null; ui.genEd = ui.genAsk = null; }
   let dr = null; try { dr = isDrawer(r) ? drawerInfo(r) : null; } catch(e) { console.error(e); }
   if (dr) { if (lastRoute && lastRoute !== r && !isDrawer(lastRoute)) ui.bg = lastRoute; if (!ui.bg || isDrawer(ui.bg) || !lastRoute) ui.bg = dr.parent; if (dr.stage && dr.stage[1] >= 0) ui.stageSel[dr.stage[0]] = dr.stage[1]; }
@@ -1617,11 +1619,11 @@ async function render(){
   clearIds.clear();
   drawSide(base);
   const safe = f => { try { return f(); } catch (e) { console.error(e); return `<div class="empty">화면을 그리다 문제가 생겼어요: ${esc(e.message)}</div>`; } };
-  let html;
-  if (dr) html = safe(() => viewFor(ui.bg)) + drawerHtml(dr, safe(() => viewFor(r)), !isDrawer(lastRoute) || !lastRoute, isDrawer(lastRoute) && lastRoute !== r);
+  let html, tdH = ''; if (!dr) ui.tdr = false;
+  if (dr) { const b0 = safe(() => viewFor(ui.bg)), d0 = drawerHtml(dr, safe(() => viewFor(r)), !isDrawer(lastRoute) || !lastRoute || (ui.tdr && !td.firstChild), isDrawer(lastRoute) && lastRoute !== r); if (ui.tdr) { html = b0; tdH = d0; } else html = b0 + d0; }
   else html = safe(() => viewFor(r));
-  main.innerHTML = html;
-  document.getElementById('flowbox').classList.toggle('has-drawer', !!dr);
+  main.innerHTML = html; td.innerHTML = tdH; td.classList.toggle('on', !!tdH); taskDrFit();
+  document.getElementById('flowbox').classList.toggle('has-drawer', !!dr && !tdH);
   if (base !== lastBase && lastBase) { main.classList.remove('pg-enter'); void main.offsetWidth; main.classList.add('pg-enter'); }
   if (dr) { const nd = document.getElementById('drawer'); if (nd) nd.scrollTop = dScroll;
     if (dr.sel) { const hits = [...main.querySelectorAll(`[data-go="${dr.sel}"], a[href="${dr.sel}"]`)].filter(el => !nd.contains(el)); hits.forEach(el => el.classList.add('is-sel')); if (r !== lastRoute && hits[0] && lastRoute) requestAnimationFrame(() => hits[0].scrollIntoView({ block:'nearest' })); } }
@@ -1813,7 +1815,11 @@ A.launchUndo = async d => { const p = S.projects[d.id]; if (!p || !canEditProj(p
   const key = `launch-${d.id}`; if (ui.undoArm !== key) { ui.undoArm = key; schedule(); return; } ui.undoArm = null;
   await upd('projects', d.id, { state: 'draft', startedAt: null }); await log('프로젝트 착수 취소 (착수 전으로 되돌림)', { projectId: d.id }); toast('착수를 취소했어요. 착수 전 화면으로 돌아갔어요.'); };
 A.projStart = async d => { const p = S.projects[d.id]; if (startCheck(p).blockers.length) return warn(`아직 착수할 수 없어요. 남은 것 ${startCheck(p).blockers.length}개: ${startCheck(p).blockers.slice(0, 3).join(', ')}${startCheck(p).blockers.length > 3 ? ' …' : ''} (위 단계표의 주황색 칸부터 해 주세요)`); await upd('projects', d.id, { state: 'active', startedAt: now() }); await log('프로젝트 착수', { projectId: d.id }); toast('착수했어요. 단계마다 [+ 업무 추가]로 업무를 넣어 주세요. 업무가 진행되기 전까지는 위 [↩ 착수 취소]로 되돌릴 수 있어요.'); };
-A.drawerClose = () => go(ui.bg || 'projects');
+A.drawerClose = () => { if (ui.tdr) { ui.tdr = false; ui.stay = true; } go(ui.bg || 'projects'); };
+const taskDrFit = () => { const td = document.getElementById('taskdr'), tb = document.getElementById('taskbody'); tb.classList.toggle('dr-wide', td.classList.contains('on') && td.clientWidth >= 1150); };
+const taskDraw = r => { ui.tdr = true; if (route() === r) schedule(); else go(r); setTimeout(() => { const t = document.querySelector('#taskbody tr.is-sel'); if (t) t.scrollIntoView({ block: 'nearest' }); }, 160); };
+document.addEventListener('click', ev => { const td = document.getElementById('taskdr'); if (!ui.tdr || !td || !td.contains(ev.target)) return; const l = ev.target.closest('a[href^="#"],[data-go]'); if (!l) return; const h = (l.dataset.go || l.getAttribute('href')).slice(1); if (!h || isDrawer(h)) return; if (h === ui.bg && !l.closest('.dtrail')) { ev.preventDefault(); ev.stopPropagation(); A.drawerClose(); return; } ui.tdr = false; }, true);
+window.addEventListener('resize', () => taskDrFit());
 A.asgOpen = d => { ui.asgOpen = ui.asgOpen === d.id ? null : d.id; schedule(); if (ui.asgOpen) focusSoon('as-to'); };
 A.msStart = async d => { if (!need()) return; const m = S.milestones[d.id]; if (!m) return;
   if (!canStartEdit(m)) return warn('시작일은 담당자, 담당 정하는 부서장, 총괄만 바꿀 수 있어요.');
@@ -2022,8 +2028,8 @@ document.addEventListener('change', ev => {
   if (t.dataset && t.dataset.change && CH[t.dataset.change]) { CH[t.dataset.change](t); return; }
   if (t.matches('input[type=file][data-upload]') && t.files && t.files[0]) { const ds = { ...t.dataset }; doUpload(t.files[0]).then(f => f && attach(ds.upload, ds, f)); t.value = ''; }
 });
-window.addEventListener('hashchange', () => { if (ui.stay) ui.stay = false; else paneOpen('flow'); schedule(); });
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && ui.subDlg) { ev.preventDefault(); A.subDlgClose(); return; } if (ev.key === 'Escape' && isDrawer(route()) && !ev.target.closest('input,textarea,select')) go(ui.bg || 'projects'); });
+window.addEventListener('hashchange', () => { const r = route(); if (ui.stay) ui.stay = false; else if (ui.tdr && !isNarrow() && paneOn('task') && (isDrawer(r) || r === ui.bg)) { if (!isDrawer(r)) ui.tdr = false; } else paneOpen('flow'); schedule(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && ui.subDlg) { ev.preventDefault(); A.subDlgClose(); return; } if (ev.key === 'Escape' && isDrawer(route()) && (ui.tdr || paneOn('flow')) && !ev.target.closest('input,textarea,select')) A.drawerClose(); });
 
 const PANES = { ai: 'AI', task: '내 업무 목록', flow: '프로젝트 흐름', cal: '일정' };
 const NARROW_PX = 760;
@@ -2231,14 +2237,14 @@ function drawTasks(){ try { drawDlg(); } catch (e) { console.error(e); } try { d
     <div class="t2bar"><select class="t2sel" id="t2-proj" data-change="t2Proj" aria-label="프로젝트 고르기"><option value="">모든 프로젝트</option><optgroup label="개발 프로젝트">${projs.map(p => `<option value="${esc(p.id)}" ${ui.t2proj === p.id ? 'selected' : ''}>${esc(p.name)}${p.state === 'done' ? ' (끝남)' : p.state === 'draft' ? ' (착수 전)' : ''}</option>`).join('')}</optgroup>${(gl => gl.length ? `<optgroup label="일반 프로젝트">${gl.map(g => `<option value="g-${esc(g.id)}" ${ui.t2proj === 'g-' + g.id ? 'selected' : ''}>${esc(g.name)}${g.state === 'done' ? ' (끝남)' : ''}</option>`).join('')}</optgroup>` : '')(list('gens').sort((a, b) => (a.state === 'done') - (b.state === 'done') || String(a.name).localeCompare(String(b.name))))}</select>${dptMe ? `<button type="button" class="btn sm" data-act="subDlgNew" data-st="${g2 === 'done' ? 'pre' : g2}" data-place="${esc(qPlace || '')}">+ 할 일 추가</button>` : ''}</div></div>
     ${draftNote}
     ${genPl(ui.t2proj) ? `<div class="t2note">일반 프로젝트예요 · 단계와 승인이 없어요. <button type="button" class="btn sm" data-act="t2Go" data-h="#${esc(ui.t2proj)}">프로젝트 화면 열기</button></div>` : ''}
-    ${(!guideSeen() || ui.guideOn) ? '<div class="t2note">줄을 누르면 그 일 화면(프로젝트 흐름 화면)이 열려요. [내 업무 목록] 버튼을 누르면 여기로 돌아와요.</div>' : ''}
+    ${(!guideSeen() || ui.guideOn) ? '<div class="t2note">줄을 누르면 오른쪽에 상세창이 열려요. [닫기]를 누르면 목록만 보여요.</div>' : ''}
     ${pinNote}
     ${!nItems && !nPin ? (drafts.length && ui.t2proj ? '' : `<div class="mini" style="padding:8px 2px 0">${emptyT}</div>${stack()}`) : stack()}
     ${`<span class="mini t2foot">"세부"는 업무 안의 작은 일, "일반"은 일반 프로젝트의 할 일이에요. 누르면 할 일 상세가 열려요(담당, 날짜, 설명 고치기). 시작일이 회색이면 자동 날짜(배정일, 세부는 적은 날)예요.</span>`}</section>`;
   const keepV = {}; box.querySelectorAll('input[id],select[id],textarea[id]').forEach(el => { if (el.type !== 'checkbox' && el.id !== 't2-proj') keepV[el.id] = el.value; });
   const ae = document.activeElement; const fid = ae && box.contains(ae) && ae.id ? ae.id : null; let selA = null, selB = null; try { if (fid) { selA = ae.selectionStart; selB = ae.selectionEnd; } } catch (e) {}
   const st = box.scrollTop;
-  box.innerHTML = `<div class="t2">${myworkOff() ? guideCard() : ''}${board}</div>`; box.scrollTop = st;
+  box.innerHTML = `<div class="t2">${(b => b ? `<div style="position:sticky;top:0;z-index:5;background:var(--surface);border-radius:8px">${b}</div>` : '')(subDelBar())}${myworkOff() ? guideCard() : ''}${board}</div>`; box.scrollTop = st;
   Object.entries(keepV).forEach(([k, v]) => { const el = document.getElementById(k); if (el && box.contains(el) && el.value !== v) el.value = v; });
   if (fid) { const f = document.getElementById(fid); if (f) { f.focus({ preventScroll: true }); try { if (selA != null) f.setSelectionRange(selA, selB); } catch (e) {} } }
   if (hl && !ui.hl.scrolled) { ui.hl.scrolled = true; const f = box.querySelector('.hl'); if (f) f.scrollIntoView({ block: 'nearest' }); }
@@ -2474,7 +2480,7 @@ document.addEventListener('submit', ev => { const f = ev.target; if (!f.matches)
   if (f.matches('[data-sub-add]')) { ev.preventDefault(); subAdd(f.dataset.subAdd); }
   if (f.matches('[data-sub-dlg]')) { ev.preventDefault(); A.subDlgSave(); }
   else if (f.matches('[data-sub-quick]')) { ev.preventDefault(); subQuick(f.dataset.subQuick); } });
-A.t2Go = d => { if (d.sel) { paneOpen('flow'); return A.selProb({ id: d.sel }); } if (d.prod) { paneOpen('flow'); return A.ecoFor({ prod: d.prod, part: d.part }); } if (d.reqi != null && d.pid) { paneOpen('flow'); return A.reqGo({ id: d.pid, i: d.reqi }); } openRoute(d.h); };
+A.t2Go = d => { if (d.sel) { paneOpen('flow'); return A.selProb({ id: d.sel }); } if (d.prod) { paneOpen('flow'); return A.ecoFor({ prod: d.prod, part: d.part }); } if (d.reqi != null && d.pid) { paneOpen('flow'); return A.reqGo({ id: d.pid, i: d.reqi }); } const r = String(d.h || '').replace(/^#/, ''); if (!isNarrow() && isDrawer(r) && paneOn('task')) return taskDraw(r); openRoute(d.h); };
 function t2Team(m, me){ const P0 = S.people[me] || {}; if (!P0.dept) return false; const o = S.people[m.ownerPid]; return o ? o.dept === P0.dept : msDept(m) === P0.dept; }
 A.t2Scope = d => { paneLoad(); if (!T2SCOPES.includes(d.v)) return; ui.t2scope = ui.t2scopePref = d.v; paneSave(); drawTasks(); };
 A.t2Grp = d => { ui.t2grp = d.v; drawTasks(); };
