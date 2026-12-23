@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head><body>
-<script>window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=7b15c6e163"></script>
+<script>window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=67c34cb5e6"></script>
 <title>업무관리 시스템</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,6 +54,7 @@ body{margin:0}
 .gt-row.gt-it{cursor:help}.gt-row.gt-it:hover{background:var(--soft)}.gt-row[data-act]:hover{background:var(--soft)}
 .gt-l{flex:0 0 220px;max-width:40%;padding:6px 10px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-right:1px solid var(--line);box-sizing:border-box}
 .gt-r{flex:1;position:relative;min-width:0}
+.gt-it .gt-l{display:flex;align-items:center;gap:5px}.gt-nm{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gt-it .gt-l .mini{flex:none}
 .gt-st{background:var(--soft)}.gt-st .gt-l{font-size:14px}
 .gt-hd{min-height:40px;background:var(--soft)}
 .gt-tick{position:absolute;top:6px;font-size:11px;color:var(--muted);border-left:1px solid var(--line);padding-left:3px;white-space:nowrap}
@@ -506,7 +507,7 @@ button.t2grp{cursor:pointer}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="./web.js?v=7b15c6e163"></script>
+<script src="./web.js?v=67c34cb5e6"></script>
 
 <script>
 (() => {
@@ -2091,7 +2092,7 @@ function calGantt(p){
   if (p.state === 'active') ds.push(today());
   let lo = Math.min(...ds.map(calMs)), hi = Math.max(...ds.map(calMs)); lo -= 4 * 864e5; hi += 6 * 864e5; const span = hi - lo;
   const pc = t0 => ((t0 - lo) / span * 100).toFixed(2);
-  const ticks = []; { const d = new Date(lo); d.setDate(1); d.setMonth(d.getMonth() + 1); const y0 = new Date().getFullYear(); while (d.getTime() < hi) { ticks.push(`<span class="gt-tick" style="left:${pc(d.getTime())}%">${d.getFullYear() !== y0 ? d.getFullYear() + '. ' : ''}${d.getMonth() + 1}월</span>`); d.setMonth(d.getMonth() + 1); } }
+  const ticks = []; { const d = new Date(lo); d.setDate(1); d.setMonth(d.getMonth() + 1); let y0 = new Date().getFullYear(); const mn = span / 2629800000, stp = mn <= 7 ? 1 : mn <= 14 ? 2 : mn <= 24 ? 3 : mn <= 48 ? 6 : 12; while (d.getTime() < hi) { const lb = d.getMonth() % stp === 0 && Number(pc(d.getTime())) < 95, y = d.getFullYear(); ticks.push(`<span class="gt-tick" style="left:${pc(d.getTime())}%">${lb ? (y !== y0 ? y + '. ' : '') + (d.getMonth() + 1) + '월' : '&nbsp;'}</span>`); if (lb) y0 = y; d.setMonth(d.getMonth() + 1); } }
   const tl = p.state === 'active' ? `<span class="gt-today" style="left:${pc(calMs(today()))}%"></span>` : '';
   const bar = (a, b, cls, tip) => { if (!a && !b) return ''; if (!a || !b) return `<span class="gt-dot c-${cls}" style="left:${pc(calMs(a || b))}%" title="${esc(tip)}"></span>`; const l = calMs(a), r = Math.max(calMs(b), l); return `<span class="gt-bar c-${cls}" style="left:${pc(l)}%;width:${Math.max(0.8, (r - l) / span * 100).toFixed(2)}%" title="${esc(tip)}"></span>`; };
   const html = rows.map(({ x, its }) => {
@@ -2100,7 +2101,7 @@ function calGantt(p){
     const scls = x.done ? 'done' : x.late ? 'late' : x.active ? 'doing' : 'pre';
     const head = `<div class="gt-row gt-st"><div class="gt-l"><b>${esc(stLabel(x.s.name))}</b> <span class="mini">${esc(x.status)}</span></div><div class="gt-r">${tl}${x.s.target ? `<span class="gt-tgt${x.over ? ' over' : ''}" style="left:${pc(calMs(x.s.target))}%" title="${esc(x.s.name)} 목표 ${md(x.s.target)}"></span>` : ''}${sa ? `<span class="gt-sbar c-${scls}" style="left:${pc(calMs(sa))}%;width:${Math.max(0.8, (calMs(sb) - calMs(sa)) / span * 100).toFixed(2)}%"></span>` : ''}</div></div>`;
     return head + its.map(({ m, a, b }) => { const cls = m.gsub ? calSubCls(m.gsub) : calCls(m, p); const tip = `${m.code ? m.code + ' ' : ''}${m.name} · ${m.ownerPid ? pname(m.ownerPid) : '담당 없음'} · ${a ? md(a) : '시작 -'} ~ ${b ? md(b) : '마감 -'}`;
-      return `<div class="gt-row gt-it" title="${esc(tip)}"><div class="gt-l"><b>${esc(m.code)}</b> ${esc(m.name)}<span class="mini"> · ${m.ownerPid ? esc(pname(m.ownerPid)) : '담당 없음'}</span></div><div class="gt-r">${tl}${bar(a, b, cls, tip)}</div></div>`; }).join('');
+      return `<div class="gt-row gt-it" title="${esc(tip)}"><div class="gt-l"><span class="gt-nm"><b>${esc(m.code)}</b> ${esc(m.name)}</span><span class="mini">· ${m.ownerPid ? esc(pname(m.ownerPid)) : '담당 없음'}</span></div><div class="gt-r">${tl}${bar(a, b, cls, tip)}</div></div>`; }).join('');
   }).join('');
   return `${CAL_LEG}<div class="gt"><div class="gt-row gt-hd"><div class="gt-l mini">${isG ? '상태 · 할 일' : '단계 · 업무'}</div><div class="gt-r">${ticks.join('')}${tl ? `<span class="gt-tlab" style="left:${pc(calMs(today()))}%">오늘</span>` : ''}</div></div>${html}</div>`;
 }
