@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head><body>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=10e3b821c8"></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=b899843b83"></script>
 <title>업무관리 시스템</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{
-  color-scheme:light; --bg:#F7F8FA; --surface:#FFFFFF; --soft:#F8F9FA; --ink:#292B31; --muted:#5F636D; --line:#E1E3E7; --line2:#ECEDF0;
-  --side:#252628; --side-ink:#C9CBCF; --accent:#3A66C4; --accent-soft:#EFF4FD; --sel:#EFF4FD;
+  color-scheme:light; --bg:#E6E7E5; --surface:#F3F3F0; --soft:#EBECE9; --ink:#2F3237; --muted:#575B64; --line:#D3D5D3; --line2:#DEDFDC;
+  --side:#252628; --side-ink:#C9CBCF; --accent:#355FB5; --accent-soft:#E0E7F1; --sel:#DDE5F1;
   --go-bg:#E6EDFC; --go-fg:#1A46A8; --end-bg:#15171C; --end-fg:#FFFFFF; --no-bg:#FDEEE2; --no-fg:#8C380A;
-  --late-bg:#FCE7E7; --late-fg:#991B1B; --lock-bg:#ECEDF0; --lock-fg:#454950; --dark-box:#15171C; --dark-ink:#FFFFFF; --dark-sub:#C9CCD3;
+  --late-bg:#FCE7E7; --late-fg:#991B1B; --lock-bg:#DBDDDB; --lock-fg:#454950; --dark-box:#15171C; --dark-ink:#FFFFFF; --dark-sub:#C9CCD3;
   --font:'Noto Sans KR',system-ui,-apple-system,'Malgun Gothic',sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -435,7 +435,7 @@ button.t2grp{cursor:pointer}
 :root[data-theme="light"] .t2blk{box-shadow:0 1px 2px rgba(0,0,0,.05)}:root[data-theme="light"] .t2gh:hover{filter:none}
 :root[data-theme="light"] .t2blk.g-done{--g:#1F7F55}:root[data-theme="light"] .t2blk.g-pre{--g:#3A6FDB}:root[data-theme="light"] .t2blk.g-doing{--g:#D13B40}
 :root[data-theme="light"] .t2tbl tr.other td{opacity:.85}.ss-head.end{background:none!important}
-:root[data-theme="light"] .ptop{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}:root[data-theme="light"] .brand{color:var(--ink)}:root[data-theme="light"] .ptop .who{color:var(--muted)}:root[data-theme="light"] .side{background:#fff;border-right:1px solid var(--line)}:root[data-theme="light"] .nav{color:var(--ink)}:root[data-theme="light"] .nav:hover{background:var(--soft);color:var(--ink)}:root[data-theme="light"] .nav.on{background:var(--sel);color:#2C60B8}:root[data-theme="light"] .nav .hint{color:var(--muted)}:root[data-theme="light"] .sidefoot{color:var(--muted);border-top-color:var(--line)}:root[data-theme="light"] .sidefoot a{color:var(--ink)}:root[data-theme="light"] .sidefoot select{background:#fff;color:var(--ink);border-color:#C9CCD3}
+:root[data-theme="light"] .ptop{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}:root[data-theme="light"] .brand{color:var(--ink)}:root[data-theme="light"] .ptop .who{color:var(--muted)}:root[data-theme="light"] .side{background:var(--surface);border-right:1px solid var(--line)}:root[data-theme="light"] .nav{color:var(--ink)}:root[data-theme="light"] .nav:hover{background:var(--soft);color:var(--ink)}:root[data-theme="light"] .nav.on{background:var(--sel);color:#2C60B8}:root[data-theme="light"] .nav .hint{color:var(--muted)}:root[data-theme="light"] .sidefoot{color:var(--muted);border-top-color:var(--line)}:root[data-theme="light"] .sidefoot a{color:var(--ink)}:root[data-theme="light"] .sidefoot select{background:var(--surface);color:var(--ink);border-color:#C3C6C8}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(24px,env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font-size:13px;z-index:200;max-width:90vw;box-sizing:border-box;text-align:center;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .loading{padding:60px 20px;text-align:center;color:var(--muted)}
 .form{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -514,7 +514,7 @@ button.t2grp{cursor:pointer}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="./web.js?v=10e3b821c8"></script>
+<script src="./web.js?v=b899843b83"></script>
 
 <script>
 (() => {
