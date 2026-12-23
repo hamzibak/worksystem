@@ -57,12 +57,14 @@ const db = { doc: p => { const [c, id] = p.split('/'); return { set: d => write(
 const user = { id: async () => me.id, isOwner: async () => !!me.admin, profiles: async () => Object.fromEntries(members.map(m => [m.id, m])) };
 
 /* ---------- 파일 ---------- */
-const EXT = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp', 'text/plain': 'txt', 'text/csv': 'csv', 'text/markdown': 'md', 'application/json': 'json' };
+const EXT = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp', 'text/plain': 'txt', 'text/csv': 'csv', 'text/markdown': 'md', 'application/json': 'json',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx', 'application/vnd.ms-excel': 'xls', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx', 'application/msword': 'doc', 'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'pptx', 'application/vnd.ms-powerpoint': 'ppt', 'application/x-hwp': 'hwp', 'application/x-hwpx': 'hwpx' };
+const SAVE = /\.(xlsx?|docx?|pptx?|hwpx?)$/;
 const assets = { upload: async (file, { type }) => { if (file.size > 20971520) throw err('too_large'); const id = `${crypto.randomUUID()}.${EXT[type] || 'bin'}`; await authed('/storage/v1/object/files/' + id, { raw: file.slice(0, file.size, type), type, wait: 300000 }); return { id }; } };
-async function openFile(id){ const w = window.open('', '_blank'); if (w) { w.opener = null; w.document.title = '파일 여는 중'; }
-  try { const r = await authed('/storage/v1/object/sign/files/' + encodeURIComponent(id), { body: { expiresIn: 300 } }); const u = URL0 + '/storage/v1' + (r.signedURL || r.signedUrl); if (w) w.location.replace(u); else location.assign(u); }
+async function openFile(id, name){ const dl = SAVE.test(id); const w = dl ? null : window.open('', '_blank'); if (w) { w.opener = null; w.document.title = '파일 여는 중'; }
+  try { const r = await authed('/storage/v1/object/sign/files/' + encodeURIComponent(id), { body: { expiresIn: 300 } }); const u = URL0 + '/storage/v1' + (r.signedURL || r.signedUrl) + (dl ? '&download=' + encodeURIComponent(name || id) : ''); if (dl) say('내려받는 중이에요. 다운로드 폴더에서 열어 주세요.'); if (w) w.location.replace(u); else location.assign(u); }
   catch (e) { if (w) w.close(); say(e.webMsg || '파일을 열지 못했어요. 지워졌을 수 있어요.'); } }
-const onFile = ev => { const a = ev.target.closest && ev.target.closest('a[href^="/_blob/"]'); if (!a || (ev.type === 'auxclick' && ev.button !== 1)) return; ev.preventDefault(); ev.stopPropagation(); openFile(a.getAttribute('href').slice(7)); };
+const onFile = ev => { const a = ev.target.closest && ev.target.closest('a[href^="/_blob/"]'); if (!a || (ev.type === 'auxclick' && ev.button !== 1)) return; ev.preventDefault(); ev.stopPropagation(); openFile(a.getAttribute('href').slice(7), a.dataset.fn); };
 document.addEventListener('click', onFile, true); document.addEventListener('auxclick', onFile, true);
 
 /* ---------- AI ---------- */
