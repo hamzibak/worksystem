@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head><body>
-<script>window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=7a47dd8136"></script>
+<script>window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=52d0756cb2"></script>
 <title>업무관리 시스템</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -508,7 +508,7 @@ button.t2grp{cursor:pointer}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="./web.js?v=7a47dd8136"></script>
+<script src="./web.js?v=52d0756cb2"></script>
 
 <script>
 (() => {
@@ -588,14 +588,14 @@ const fileHref = f => f ? (f.asset ? '/_blob/' + f.asset : (f.url && /^https:\/\
 function fileChip(f){ if (!f) return ''; const h = fileHref(f); return h ? `<a class="filechip" data-fn="${esc(f.name || '')}" href="${esc(h)}" target="_blank" rel="noopener">${esc(f.name || '파일')} 열기</a>` : `<span class="filechip" style="color:var(--muted)" title="예시 데이터라 실제 파일은 없음">${esc(f.name || '파일')}</span>`; }
 function uploader(kind, keys, big, has, proxy, nm){ const k = Object.entries(keys).map(([a,b]) => `data-${a}="${esc(b)}"`).join(' '); const px = proxy ? `${proxy} 대신 ` : '';
   const isLink = !!(has && typeof has === 'object' && has.url && !has.asset);
-  const up = assets ? `<label class="btn ${big ? 'big' : 'sm ghost'}">${px}${has ? (isLink ? '파일로 바꾸기' : '다른 파일로 바꾸기') : '파일 올리기'}<input type="file" hidden data-upload="${kind}" ${k} accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.md,.json,.xlsx,.xls,.docx,.doc,.pptx,.ppt,.hwp,.hwpx"></label>` : '';
+  const up = assets ? `<label class="btn ${big ? 'big' : 'sm ghost'}">${px}${has ? (isLink ? '파일로 바꾸기' : '다른 파일로 바꾸기') : '파일 올리기'}<input type="file" hidden data-upload="${kind}" ${k} accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.md,.json,.xlsx,.xls,.docx,.doc,.pptx,.ppt,.hwp,.hwpx,.zip"></label>` : '';
   return `<span class="row" style="gap:6px">${up}<button class="btn ${big ? (assets ? 'big ghost' : 'big') : 'sm ghost'}" data-act="linkOpen" data-kind="${kind}" ${k}${nm ? ` data-nm="${esc(nm)}"` : ''}${isLink ? ` data-oldname="${esc(has.name || '')}" data-oldurl="${esc(has.url)}"` : ''}>${px}${has ? (isLink ? '링크 수정' : '링크로 바꾸기') : '링크 넣기'}</button></span>`; }
 async function doUpload(file){
   if (!assets) { toast('파일 올리기는 편집 권한이 있는 사람만 할 수 있어요. 링크로 넣어주세요.'); return null; }
   const ext = (file.name.split('.').pop() || '').toLowerCase();
   const map = {pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',txt:'text/plain',csv:'text/csv',md:'text/markdown',json:'application/json'};
-  Object.assign(map, {xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',xls:'application/vnd.ms-excel',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',doc:'application/msword',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',ppt:'application/vnd.ms-powerpoint',hwp:'application/x-hwp',hwpx:'application/x-hwpx'}); const type = map[ext] || (OK_TYPES.includes(file.type) ? file.type : null);
-  if (!type) { toast('PDF, 사진, 엑셀, 워드, 한글, 파워포인트, txt, csv만 올릴 수 있어요. 도면이나 압축 파일은 PDF로 바꾸거나 링크로 넣어 주세요.'); return null; }
+  Object.assign(map, {xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',xls:'application/vnd.ms-excel',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',doc:'application/msword',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',ppt:'application/vnd.ms-powerpoint',hwp:'application/x-hwp',hwpx:'application/x-hwpx',zip:'application/zip'}); const type = map[ext] || (OK_TYPES.includes(file.type) ? file.type : null);
+  if (!type) { toast('PDF, 사진, 엑셀, 워드, 한글, 파워포인트, zip, txt, csv만 올릴 수 있어요. 도면(CAD) 같은 다른 파일은 zip으로 묶거나 링크로 넣어 주세요.'); return null; }
   try { toast('올리는 중...'); const r = await assets.upload(file, { type }); return { name: file.name, asset: r.id, by: myPid(), at: now() }; }
   catch (e) { toast(e.code === 'too_large' ? '20MB 넘는 파일은 올릴 수 없어요.' : '파일을 못 올렸어요. 다시 해보세요.'); return null; }
 }
@@ -2376,12 +2376,12 @@ const subPar = x => { const p = x && x.parentId && genOf(x) ? S.subtasks[x.paren
 const subKids = x => genOf(x) ? genSubs(x.genId).filter(y => y.parentId === x.id) : [];
 const genTree = id => { const out = []; const walk = (x, d) => { out.push(x); if (d < 9) subKids(x).forEach(y => walk(y, d + 1)); }; genSubs(id).filter(x => !subPar(x)).forEach(x => walk(x, 0)); return out; };
 const kidNote = x => { const ks = subKids(x); return ks.length ? `파생 ${ks.filter(y => y.state === 'done').length}/${ks.length} 완료` : ''; };
-const subUpBtn = (x, cls, label) => assets ? `<label class="${cls}" title="PDF, 사진, 엑셀, 워드, 한글, 파워포인트, txt, csv. 여러 개를 한 번에 골라도 돼요. 한 개에 20MB까지">${label}<input type="file" multiple hidden data-change="subFile" data-id="${esc(x.id)}" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.md,.json,.xlsx,.xls,.docx,.doc,.pptx,.ppt,.hwp,.hwpx"></label>` : '';
+const subUpBtn = (x, cls, label) => assets ? `<label class="${cls}" title="PDF, 사진, 엑셀, 워드, 한글, 파워포인트, zip, txt, csv. 여러 개를 한 번에 골라도 돼요. 한 개에 20MB까지">${label}<input type="file" multiple hidden data-change="subFile" data-id="${esc(x.id)}" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.md,.json,.xlsx,.xls,.docx,.doc,.pptx,.ppt,.hwp,.hwpx,.zip"></label>` : '';
 const subTools = (x, can, add) => { const fs = subFiles(x); const kid = add && !subPar(x) ? `<button type="button" class="subact" data-act="subKidNew" data-id="${esc(x.id)}" title="이 업무에서 갈라져 나온 일을 바로 아래에 추가">+ 파생 업무</button>` : ''; const up = can ? subUpBtn(x, 'subact', '+ 자료 올리기') : ''; const kn = kidNote(x);
   return fs.length || kid || up || kn ? `<div class="subx">${fs.slice(0, 3).map(fileChip).join('')}${fs.length > 3 ? `<a class="mini" href="#s-${esc(x.id)}">자료 ${fs.length - 3}개 더 보기</a>` : ''}${kn ? `<span class="mini">${kn}</span>` : ''}${kid}${up}</div>` : ''; };
 const subFileCard = x => { const can = subCan(x); const fs = subFiles(x);
   return `<section class="card"><div class="between"><h2>자료${fs.length ? ` <span class="mini" style="font-weight:400">${fs.length}개</span>` : ''}</h2></div>${fs.length ? `<div class="col" style="gap:8px">${fs.map(f => `<div class="between" style="gap:8px"><span>${fileChip(f)} <span class="mini">${esc(f.by ? short(f.by) : '')} ${md(f.at)}</span></span>${can ? `<button type="button" class="btn sm ghost" data-act="subFileDel" data-id="${esc(x.id)}" data-k="${esc(f.k)}" aria-label="${esc(f.name)} 빼기">빼기</button>` : ''}</div>`).join('')}</div>` : '<span class="mini">올린 자료가 없어요.</span>'}
-    ${can ? `<div><span class="row" style="gap:6px">${subUpBtn(x, 'btn sm', '자료 올리기')}<button type="button" class="btn sm ghost" data-act="linkOpen" data-kind="sub" data-id="${esc(x.id)}" data-nm="입고 검사 기록">링크 넣기</button></span></div><span class="mini">PDF, 사진, 엑셀, 워드, 한글, 파워포인트, txt, csv를 올릴 수 있어요(한 개에 20MB까지). 도면이나 압축 파일은 PDF로 바꾸거나 링크로 넣어 주세요. 로그인한 사람은 누구나 볼 수 있어요.</span>` : ''}</section>`; };
+    ${can ? `<div><span class="row" style="gap:6px">${subUpBtn(x, 'btn sm', '자료 올리기')}<button type="button" class="btn sm ghost" data-act="linkOpen" data-kind="sub" data-id="${esc(x.id)}" data-nm="입고 검사 기록">링크 넣기</button></span></div><span class="mini">PDF, 사진, 엑셀, 워드, 한글, 파워포인트, zip, txt, csv를 올릴 수 있어요(한 개에 20MB까지). 도면(CAD)은 zip으로 묶어서 올려 주세요. 로그인한 사람은 누구나 볼 수 있어요.</span>` : ''}</section>`; };
 const subKidCard = x => { const g = genOf(x); if (!g) return ''; const ks = subKids(x); const p = subPar(x); const add = genAdd(g) && !p; if (!ks.length && !add) return '';
   return `<section class="card"><h2>파생 업무${ks.length ? ` <span class="mini" style="font-weight:400">${kidNote(x)}</span>` : ''}</h2>${ks.length ? `<div class="col" style="gap:6px">${ks.map(y => subRow(y)).join('')}</div>` : '<span class="mini">이 업무를 하다가 생긴 일을 여기에 적어요. 담당과 날짜는 따로 정할 수 있어요.</span>'}${add ? `<div><button type="button" class="btn sm" data-act="subKidNew" data-id="${esc(x.id)}">+ 파생 업무 추가</button></div>` : ''}</section>`; };
 A.subKidNew = d => { if (!need()) return; const x = S.subtasks[d.id]; const g = x && genOf(x); if (!g) return; if (!genAdd(g)) return warn(g.state === 'done' ? '끝난 프로젝트에는 넣을 수 없어요.' : '이 일반 프로젝트의 책임자나 담당을 맡은 사람만 파생 업무를 넣을 수 있어요.');

@@ -58,8 +58,8 @@ const user = { id: async () => me.id, isOwner: async () => !!me.admin, profiles:
 
 /* ---------- 파일 ---------- */
 const EXT = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp', 'text/plain': 'txt', 'text/csv': 'csv', 'text/markdown': 'md', 'application/json': 'json',
-  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx', 'application/vnd.ms-excel': 'xls', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx', 'application/msword': 'doc', 'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'pptx', 'application/vnd.ms-powerpoint': 'ppt', 'application/x-hwp': 'hwp', 'application/x-hwpx': 'hwpx' };
-const SAVE = /\.(xlsx?|docx?|pptx?|hwpx?)$/;
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx', 'application/vnd.ms-excel': 'xls', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx', 'application/msword': 'doc', 'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'pptx', 'application/vnd.ms-powerpoint': 'ppt', 'application/x-hwp': 'hwp', 'application/x-hwpx': 'hwpx', 'application/zip': 'zip' };
+const SAVE = /\.(xlsx?|docx?|pptx?|hwpx?|zip)$/;
 const assets = { upload: async (file, { type }) => { if (file.size > 20971520) throw err('too_large'); const id = `${crypto.randomUUID()}.${EXT[type] || 'bin'}`; await authed('/storage/v1/object/files/' + id, { raw: file.slice(0, file.size, type), type, wait: 300000 }); return { id }; } };
 async function openFile(id, name){ const dl = SAVE.test(id); const w = dl ? null : window.open('', '_blank'); if (w) { w.opener = null; w.document.title = '파일 여는 중'; }
   try { const r = await authed('/storage/v1/object/sign/files/' + encodeURIComponent(id), { body: { expiresIn: 300 } }); const u = URL0 + '/storage/v1' + (r.signedURL || r.signedUrl) + (dl ? '&download=' + encodeURIComponent(name || id) : ''); if (dl) say('내려받는 중이에요. 다운로드 폴더에서 열어 주세요.'); if (w) w.location.replace(u); else location.assign(u); }
