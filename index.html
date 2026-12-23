@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head><body>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=cf2f2d182b"></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=20fc9a3483"></script>
 <title>업무관리 시스템</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,12 +170,14 @@ h3{margin:0;font-size:14px;font-weight:700}
 .dbody.swap{animation:fIn .18s ease-out}
 @keyframes fIn{from{opacity:0}to{opacity:1}}
 .drawer .back,.drawer .crumb{display:none}
-.pane-task{position:relative}#taskdr{display:none}#taskdr.on{display:block;position:absolute;inset:0;z-index:30;contain:layout paint;container:flow / inline-size;pointer-events:none}#taskdr>*{pointer-events:auto}#taskbody.dr-wide{padding-right:calc(clamp(480px,56%,780px) + 12px)}
+.pane-task{position:relative}#taskdr{display:none}#taskdr.on{display:block;position:absolute;inset:0;z-index:30;contain:layout paint;container:tdr / inline-size;pointer-events:none}#taskdr>*{pointer-events:auto}#taskdr .drawer{width:min(100%,clamp(480px,calc((100% - 172px)*.56),780px))}#taskbody.dr-wide{padding-right:calc(clamp(480px,calc((100% - 172px)*.56),780px) + 24px)}
 .drawer h1{font-size:20px}
 .scrim{display:none}
 @container flow (max-width:1149px){.scrim{display:block;position:fixed;inset:0;background:rgba(10,12,16,.38);z-index:39}}
 @container flow (min-width:1150px){.flowbox.has-drawer main{padding-right:calc(min(100%,clamp(480px,56%,780px)) + 24px)}}
 @container flow (max-width:899px){.drawer{width:100%;border-left:0}}
+@container tdr (max-width:1321px){.scrim{display:block;position:fixed;inset:0;background:rgba(10,12,16,.38);z-index:39}}
+@container tdr (max-width:719px){#taskdr .drawer{width:100%;border-left:0}}
 .pjcards{display:none;flex-direction:column;gap:8px}
 .pjcard{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);text-decoration:none}
 .pjcard .between{flex-wrap:nowrap}.pjcard b{font-size:15px}
@@ -516,7 +518,7 @@ button.t2grp{cursor:pointer}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="./web.js?v=cf2f2d182b"></script>
+<script src="./web.js?v=20fc9a3483"></script>
 
 <script>
 (() => {
@@ -1818,7 +1820,7 @@ A.launchUndo = async d => { const p = S.projects[d.id]; if (!p || !canEditProj(p
   await upd('projects', d.id, { state: 'draft', startedAt: null }); await log('프로젝트 착수 취소 (착수 전으로 되돌림)', { projectId: d.id }); toast('착수를 취소했어요. 착수 전 화면으로 돌아갔어요.'); };
 A.projStart = async d => { const p = S.projects[d.id]; if (startCheck(p).blockers.length) return warn(`아직 착수할 수 없어요. 남은 것 ${startCheck(p).blockers.length}개: ${startCheck(p).blockers.slice(0, 3).join(', ')}${startCheck(p).blockers.length > 3 ? ' …' : ''} (위 단계표의 주황색 칸부터 해 주세요)`); await upd('projects', d.id, { state: 'active', startedAt: now() }); await log('프로젝트 착수', { projectId: d.id }); toast('착수했어요. 단계마다 [+ 업무 추가]로 업무를 넣어 주세요. 업무가 진행되기 전까지는 위 [↩ 착수 취소]로 되돌릴 수 있어요.'); };
 A.drawerClose = () => { if (ui.tdr) { ui.tdr = false; ui.stay = true; } go(ui.bg || 'projects'); };
-const taskDrFit = () => { const td = document.getElementById('taskdr'), tb = document.getElementById('taskbody'); tb.classList.toggle('dr-wide', td.classList.contains('on') && td.clientWidth >= 1150); };
+const taskDrFit = () => { const td = document.getElementById('taskdr'), tb = document.getElementById('taskbody'); tb.classList.toggle('dr-wide', td.classList.contains('on') && td.clientWidth >= 1322); };
 const taskDraw = r => { ui.tdr = true; if (route() === r) schedule(); else go(r); setTimeout(() => { const t = document.querySelector('#taskbody tr.is-sel'); if (t) t.scrollIntoView({ block: 'nearest' }); }, 160); };
 document.addEventListener('click', ev => { const td = document.getElementById('taskdr'); if (!ui.tdr || !td || !td.contains(ev.target)) return; const l = ev.target.closest('a[href^="#"],[data-go]'); if (!l) return; const h = (l.dataset.go || l.getAttribute('href')).slice(1); if (!h || isDrawer(h)) return; if (h === ui.bg && !l.closest('.dtrail')) { ev.preventDefault(); ev.stopPropagation(); A.drawerClose(); return; } ui.tdr = false; }, true);
 window.addEventListener('resize', () => taskDrFit());
@@ -2100,8 +2102,10 @@ function drawCal(){
   const vb = (k, l) => `<button type="button" class="${v === k ? 'on' : ''}" data-act="calView" data-v="${k}" aria-pressed="${v === k}">${l}</button>`;
   const top = `<div class="cal-top">${nar ? '' : `<div class="seg">${vb('gantt', '간트 차트')}${vb('month', '달력')}</div>`}`;
   let body = '';
-  if (v === 'gantt') body = top + `<select class="t2sel" id="cal-proj" data-change="calProj" aria-label="프로젝트 고르기">${gens.length ? '<optgroup label="개발 프로젝트">' : ''}${projs.map(p => `<option value="${esc(p.id)}"${p.id === c.pid ? ' selected' : ''}>${esc(p.name)}${p.state === 'done' ? ' (끝남)' : p.state === 'draft' ? ' (착수 전)' : ''}</option>`).join('')}${gens.length ? `</optgroup><optgroup label="일반 프로젝트">${gens.map(g => `<option value="g-${esc(g.id)}"${'g-' + g.id === c.pid ? ' selected' : ''}>${esc(g.name)}${g.state === 'done' ? ' (끝남)' : ''}</option>`).join('')}</optgroup>` : ''}</select></div>` + calGantt(S.projects[c.pid] || genPl(c.pid));
-  else body = top + calScopeBar() + `</div>` + calMonth();
+  if (c.mpid && !(S.projects[c.mpid] || genPl(c.mpid))) c.mpid = '';
+  const cp = v === 'gantt' ? c.pid : c.mpid || ''; const pSel = `<select class="t2sel" id="cal-proj" data-change="calProj" aria-label="프로젝트 고르기">${v === 'gantt' ? '' : `<option value=""${cp ? '' : ' selected'}>모든 프로젝트</option>`}${gens.length ? '<optgroup label="개발 프로젝트">' : ''}${projs.map(p => `<option value="${esc(p.id)}"${p.id === cp ? ' selected' : ''}>${esc(p.name)}${p.state === 'done' ? ' (끝남)' : p.state === 'draft' ? ' (착수 전)' : ''}</option>`).join('')}${gens.length ? `</optgroup><optgroup label="일반 프로젝트">${gens.map(g => `<option value="g-${esc(g.id)}"${'g-' + g.id === cp ? ' selected' : ''}>${esc(g.name)}${g.state === 'done' ? ' (끝남)' : ''}</option>`).join('')}</optgroup>` : ''}</select>`;
+  if (v === 'gantt') body = top + pSel + '</div>' + calGantt(S.projects[c.pid] || genPl(c.pid));
+  else body = top + pSel + calScopeBar() + `</div>` + calMonth();
   box.innerHTML = body + `<div class="mini cal-foot">보기만 하는 화면이에요. 막대나 이름 위에 마우스를 올리면 자세한 내용이 보여요(눌러도 이동하지 않아요). 달력은 날짜 칸을 누르면 그날 마감인 일이 아래에 펼쳐져요. 날짜는 업무 화면에서 바꿔요.</div>`;
 }
 function calScopeBar(){ const c = ui.cal; const sc = c.scope || ui.t2scope || 'mine';
@@ -2131,29 +2135,31 @@ function calGantt(p){
 function calItems(){
   const me = myPid(); const sc = ui.cal.scope || ui.t2scope || 'mine'; const dp = myDept(); const out = [];
   const okP = pid => sc === 'all' || (sc === 'mine' ? pid === me : !!pid && (S.people[pid] || {}).dept === dp);
-  list('milestones').forEach(m => { const p = S.projects[m.projectId]; if (!p || !m.due) return; if (!(sc === 'all' || (sc === 'mine' ? m.ownerPid === me : msDept(m) === dp))) return;
+  const mp = ui.cal.mpid || '';
+  list('milestones').forEach(m => { const p = S.projects[m.projectId]; if (!p || !m.due || (mp && p.id !== mp)) return; if (!(sc === 'all' || (sc === 'mine' ? m.ownerPid === me : msDept(m) === dp))) return;
     out.push({ d: m.due, h: '#m-' + m.id, t: `${m.code} ${m.name}`, tip: `${p.name} · ${m.code} ${m.name} · ${m.ownerPid ? pname(m.ownerPid) : '담당 없음'}`, cls: calCls(m, p) }); });
-  list('subtasks').filter(subOk).forEach(x => { if (!x.due || !okP(x.ownerPid)) return; const m = x.msId && S.milestones[x.msId];
+  list('subtasks').filter(subOk).forEach(x => { if (!x.due || !okP(x.ownerPid)) return; const m = x.msId && S.milestones[x.msId]; if (mp && (genOf(x) ? 'g-' + x.genId : m ? m.projectId : '') !== mp) return;
     out.push({ d: String(x.due).slice(0, 10), h: '#s-' + x.id, t: x.text, tip: `${m ? m.code + ' ' + m.name + ' · ' : genOf(x) ? genOf(x).name + ' · ' : '프로젝트 미정 · '}${x.text} · ${x.ownerPid ? pname(x.ownerPid) : '담당 없음'}`, cls: calSubCls(x), sub: m ? '세부' : genOf(x) ? '일반' : '미정' }); });
   return out;
 }
 function calMonth(){
   const c = ui.cal; const [Y, M] = c.ym.split('-').map(Number); const first = new Date(Y, M - 1, 1); const days = new Date(Y, M, 0).getDate();
-  const by = {}; calItems().forEach(i => { if (i.d.slice(0, 7) === c.ym) (by[i.d] = by[i.d] || []).push(i); });
+  const by = {}, all = calItems(); all.forEach(i => { if (i.d.slice(0, 7) === c.ym) (by[i.d] = by[i.d] || []).push(i); });
   const td = today(); const cells = [];
   for (let i = 0; i < first.getDay(); i++) cells.push('<div class="cal-c out"></div>');
   for (let dn = 1; dn <= days; dn++) { const d = `${c.ym}-${pad(dn)}`; const its = by[d] || []; const wd = (first.getDay() + dn - 1) % 7;
     cells.push(`<div class="cal-c${d === td ? ' td' : ''}${d === c.sel ? ' sel' : ''}${wd === 0 ? ' sun' : wd === 6 ? ' sat' : ''}" data-act="calDay" data-d="${d}"><span class="cal-n">${dn}</span>${its.slice(0, 3).map(i => `<span class="cal-it c-${i.cls}" title="${esc(i.tip)}">${i.sub ? `<span class="subtag">${i.sub}</span>` : ''}${esc(i.t)}</span>`).join('')}${its.length > 3 ? `<span class="cal-more">+${its.length - 3}개</span>` : ''}</div>`); }
   const sel = c.sel && c.sel.slice(0, 7) === c.ym ? (by[c.sel] || []) : null;
   const selHtml = sel ? `<div class="cal-sel"><b>${md(c.sel)} 마감</b>${sel.length ? sel.map(i => `<div class="cal-li"><i class="dot c-${i.cls}"></i>${i.sub ? `<span class="subtag">${i.sub}</span>` : ''}${esc(i.tip)}</div>`).join('') : '<div class="mini">이날 마감인 일이 없어요</div>'}</div>` : '';
-  return `<div class="cal-nav"><button type="button" class="btn sm ghost" data-act="calMon" data-n="-1" aria-label="지난달">‹</button><b>${Y}년 ${M}월</b><button type="button" class="btn sm ghost" data-act="calMon" data-n="1" aria-label="다음달">›</button><button type="button" class="btn sm ghost" data-act="calMon" data-n="0">오늘</button></div>${CAL_LEG}<div class="cal-g">${['일', '월', '화', '수', '목', '금', '토'].map((w, i) => `<div class="cal-w${i === 0 ? ' sun' : i === 6 ? ' sat' : ''}">${w}</div>`).join('')}${cells.join('')}</div>${selHtml}`;
+  return `<div class="cal-nav"><button type="button" class="btn sm ghost" data-act="calMon" data-n="-1" aria-label="지난달">‹</button><b>${Y}년 ${M}월</b><button type="button" class="btn sm ghost" data-act="calMon" data-n="1" aria-label="다음달">›</button><button type="button" class="btn sm ghost" data-act="calMon" data-n="0">오늘</button></div>${c.mpid && !Object.keys(by).length ? (ds => { const n = ds.find(d => d >= td) || ds[ds.length - 1]; return `<div class="t2note">이 달에는 마감인 일이 없어요.${n ? ` <button type="button" class="btn sm" data-act="calJump" data-d="${n}">${n >= td ? '가장 가까운 마감' : '마지막 마감'} ${md(n)} 보기</button>` : ' 이 프로젝트에는 마감일을 정한 일이 아직 없어요.'}</div>`; })(all.map(i => i.d).sort()) : ''}${CAL_LEG}<div class="cal-g">${['일', '월', '화', '수', '목', '금', '토'].map((w, i) => `<div class="cal-w${i === 0 ? ' sun' : i === 6 ? ' sat' : ''}">${w}</div>`).join('')}${cells.join('')}</div>${selHtml}`;
 }
 A.calView = d => { ui.cal.v = d.v; drawCal(); };
 A.calScope = d => { ui.cal.scope = d.v; drawCal(); };
 A.calMon = d => { const n = Number(d.n); if (!n) { ui.cal.ym = today().slice(0, 7); ui.cal.sel = today(); } else { const [Y, M] = ui.cal.ym.split('-').map(Number); const x = new Date(Y, M - 1 + n, 1); ui.cal.ym = `${x.getFullYear()}-${pad(x.getMonth() + 1)}`; } drawCal(); };
 A.calDay = d => { ui.cal.sel = ui.cal.sel === d.d ? null : d.d; drawCal(); };
 A.calGo = d => { openRoute(d.h); };
-CH.calProj = el => { ui.cal.pid = el.value; drawCal(); };
+CH.calProj = el => { const c = ui.cal, was = c.mpid; if (el.value) { if (!was) c.scope0 = c.scope; c.pid = c.mpid = el.value; c.scope = 'all'; } else { c.mpid = ''; if (was) c.scope = c.scope0 || null; } drawCal(); };
+A.calJump = d => { ui.cal.ym = d.d.slice(0, 7); ui.cal.sel = d.d; drawCal(); };
 
 function t2State(m, ssOf){ const p = S.projects[m.projectId]; if (!p) return 'pre'; if (msDone(m) || p.state === 'done') return 'done';
   const st = ssOf(p).find(x => x.s.key === m.stage); const live = !!st && (st.active || (!!m.rework && st.done && p.state === 'active'));
