@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head><body>
-<script>window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=52d0756cb2"></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=b68dcd0ffb"></script>
 <title>업무관리 시스템</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{
-  --bg:#F3F4F6; --surface:#FFFFFF; --soft:#F6F7F9; --ink:#15171C; --muted:#585E69; --line:#E2E4E8; --line2:#EDEEF1;
-  --side:#15171C; --side-ink:#C9CCD3; --accent:#1D4FBF; --accent-soft:#E8EEFB; --sel:#EEF2FC;
+  color-scheme:light; --bg:#F7F8FA; --surface:#FFFFFF; --soft:#F8F9FA; --ink:#292B31; --muted:#5F636D; --line:#E1E3E7; --line2:#ECEDF0;
+  --side:#252628; --side-ink:#C9CBCF; --accent:#3A66C4; --accent-soft:#EFF4FD; --sel:#EFF4FD;
   --go-bg:#E6EDFC; --go-fg:#1A46A8; --end-bg:#15171C; --end-fg:#FFFFFF; --no-bg:#FDEEE2; --no-fg:#8C380A;
   --late-bg:#FCE7E7; --late-fg:#991B1B; --lock-bg:#ECEDF0; --lock-fg:#454950; --dark-box:#15171C; --dark-ink:#FFFFFF; --dark-sub:#C9CCD3;
   --font:'Noto Sans KR',system-ui,-apple-system,'Malgun Gothic',sans-serif;
@@ -430,6 +430,11 @@ button.t2grp{cursor:pointer}
 @media (max-width:760px){.t2gh .mini{display:none}.t2gh .t2car{margin-left:auto}}
 @media (max-width:759px){.t2tbl th:nth-child(3),.t2tbl tbody tr:not(.pin) td:nth-child(3),.t2tbl tbody tr.pin td.num:nth-child(3){display:table-cell;visibility:hidden;padding:0;font-size:0;border-left:0;border-right:0}}
 
+:root[data-theme="light"] .fst.ok{color:#1B7A4B}:root[data-theme="light"] .fst.need{color:#96500C}:root[data-theme="light"] .fst.wait{color:#2C60B8}
+:root[data-theme="light"] .gt-tlab,:root[data-theme="light"] .sun .cal-n,:root[data-theme="light"] .cal-w.sun{color:#C23B3B}:root[data-theme="light"] .sat .cal-n,:root[data-theme="light"] .cal-w.sat{color:#2C60B8}:root[data-theme="light"] .cal-c.td .cal-n{background:#C23B3B;color:#fff}
+:root[data-theme="light"] .t2blk{box-shadow:0 1px 2px rgba(0,0,0,.05)}:root[data-theme="light"] .t2gh:hover{filter:none}
+:root[data-theme="light"] .t2blk.g-done{--g:#1F7F55}:root[data-theme="light"] .t2blk.g-pre{--g:#3A6FDB}:root[data-theme="light"] .t2blk.g-doing{--g:#D13B40}
+:root[data-theme="light"] .t2tbl tr.other td{opacity:.85}.ss-head.end{background:none!important}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(24px,env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font-size:13px;z-index:200;max-width:90vw;box-sizing:border-box;text-align:center;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .loading{padding:60px 20px;text-align:center;color:var(--muted)}
 .form{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -508,7 +513,7 @@ button.t2grp{cursor:pointer}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="./web.js?v=52d0756cb2"></script>
+<script src="./web.js?v=b68dcd0ffb"></script>
 
 <script>
 (() => {

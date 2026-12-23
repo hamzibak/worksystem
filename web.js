@@ -84,7 +84,7 @@ const css = `#wb-gate{position:fixed;inset:0;z-index:9000;background:var(--bg);c
 .wb-f{display:flex;flex-direction:column;gap:5px;font-weight:500;font-size:13px}.wb-f input,.wb-f select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
 .wb-b{font:inherit;font-weight:700;padding:11px 16px;border-radius:8px;border:1px solid var(--accent);background:#1D4FBF;color:#fff;cursor:pointer}.wb-b.g{background:transparent;color:var(--ink);border-color:var(--line);font-weight:500}.wb-b.s{padding:6px 10px;font-size:13px}.wb-b:disabled{opacity:.55;cursor:default}
 .wb-b:focus-visible,.wb-f input:focus-visible,.wb-f select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.wb-m{min-height:1.4em;font-size:13px;color:var(--muted)}.wb-m.bad{color:var(--late-fg)}
-#wb-me{font:inherit;font-size:13px;padding:5px 10px;border-radius:7px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;margin-left:0;white-space:nowrap}@media (max-width:1099px){#wb-me{margin-left:auto}}
+#wb-me{font:inherit;font-size:13px;padding:5px 10px;border-radius:7px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;margin-left:0;white-space:nowrap}#wb-me{border-color:#5A5D64}#wb-theme{display:inline-flex;border:1px solid #5A5D64;border-radius:7px;overflow:hidden;flex:none}#wb-theme button{font:inherit;font-size:13px;padding:5px 10px;border:0;background:transparent;color:#C9CBCF;cursor:pointer}#wb-theme button[aria-pressed=true]{background:#fff;color:#252628;font-weight:700}#wb-theme button:focus-visible{outline:2px solid #7EA2FF;outline-offset:-2px}@media (max-width:1099px){#wb-theme{margin-left:auto}}
 .wb-dlg{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:22px;box-sizing:border-box;overflow:auto}.wb-dlg::backdrop{background:rgba(0,0,0,.55)}
 .wb-col{display:flex;flex-direction:column;gap:16px}.wb-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.wb-row.sp{justify-content:space-between}.wb-sec{border-top:1px solid var(--line2);padding-top:14px;display:flex;flex-direction:column;gap:10px}.wb-sec h3{margin:0;font-size:15px}
 .wb-ck{display:flex;gap:8px;align-items:center;cursor:pointer}.wb-ck input{appearance:auto;width:18px;height:18px;min-height:0;min-width:0;padding:0;margin:0;flex:none}.wb-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wb-li{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line2)}.wb-li small{color:var(--muted);display:block}
@@ -115,7 +115,14 @@ async function invite(code){ card('초대 확인 중', '잠시만 기다려 주�
       if (!r || !r.access_token) { history.replaceState(null, '', location.pathname + location.search); mailWait(i.email); return; } saveSess(r); }
     history.replaceState(null, '', location.pathname + location.search); await enter(); }); }; }
 async function enter(){ me = await rpc('whoami'); await pull(); started = true; gate.hidden = true; gate.innerHTML = ''; meBtn(); ready(); later(); }
-function meBtn(){ const w = document.getElementById('ptwho'); if (!w || document.getElementById('wb-me')) return; const b = document.createElement('button'); b.type = 'button'; b.id = 'wb-me'; b.dataset.web = 'me'; b.textContent = me.admin ? '내 계정 · 사람 초대' : '내 계정'; w.after(b); }
+function meBtn(){ const w = document.getElementById('ptwho'); if (!w || document.getElementById('wb-me')) return; const b = document.createElement('button'); b.type = 'button'; b.id = 'wb-me'; b.dataset.web = 'me'; b.textContent = me.admin ? '내 계정 · 사람 초대' : '내 계정'; w.after(themeBtn(), b); }
+/* 화면 색: 처음에는 밝게, 고른 것은 이 브라우저에 기억 */
+const TK = 'bazwork.theme';
+const setTheme = t => { document.documentElement.dataset.theme = t; document.querySelectorAll('#wb-theme button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t === t))); };
+function themeBtn(){ const d = document.createElement('div'); d.id = 'wb-theme'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', '화면 색'); const cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  d.innerHTML = [['light', '밝게'], ['dark', '어둡게']].map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${k === cur}" title="화면을 ${l}">${l}</button>`).join('');
+  d.onclick = ev => { const x = ev.target.closest('button'); if (!x) return; setTheme(x.dataset.t); try { localStorage.setItem(TK, x.dataset.t); } catch (e) {} }; return d; }
+window.addEventListener('storage', ev => { if (ev.key === TK) setTheme(ev.newValue === 'dark' ? 'dark' : 'light'); });
 
 /* ---------- 내 계정 창 ---------- */
 let dlg = null;
