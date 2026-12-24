@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head><body>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=20fc9a3483"></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=851fdbe25b"></script>
 <title>업무관리 시스템</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -440,6 +440,8 @@ button.t2grp{cursor:pointer}
 :root[data-theme="light"] .t2tbl tr.other td{opacity:.85}.ss-head.end{background:none!important}
 :root[data-theme="light"] .ptop{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}:root[data-theme="light"] .brand{color:var(--ink)}:root[data-theme="light"] .ptop .who{color:var(--muted)}:root[data-theme="light"] .side{background:var(--surface);border-right:1px solid var(--line)}:root[data-theme="light"] .nav{color:var(--ink)}:root[data-theme="light"] .nav:hover{background:var(--soft);color:var(--ink)}:root[data-theme="light"] .nav.on{background:var(--sel);color:#2C60B8}:root[data-theme="light"] .nav .hint{color:var(--muted)}:root[data-theme="light"] .sidefoot{color:var(--muted);border-top-color:var(--line)}:root[data-theme="light"] .sidefoot a{color:var(--ink)}:root[data-theme="light"] .sidefoot select{background:var(--surface);color:var(--ink);border-color:#C3C6C8}
 .genhd{margin:0;gap:10px}#taskbody.dr-wide .gtbl col:nth-child(3),#taskbody.dr-wide .gtbl col:nth-child(5),#taskbody.dr-wide .gtbl col:nth-child(6),#taskbody.dr-wide .gtbl th:nth-child(3),#taskbody.dr-wide .gtbl th:nth-child(5),#taskbody.dr-wide .gtbl th:nth-child(6),#taskbody.dr-wide .gtbl td:nth-child(3),#taskbody.dr-wide .gtbl td:nth-child(5),#taskbody.dr-wide .gtbl td:nth-child(6),#taskbody.dr-wide .gtbl .subact,#taskbody.dr-wide .t2gh .mini{display:none}#taskbody.dr-wide .gtbl{min-width:0}#taskbody.dr-wide .gtbl col:nth-child(2){width:124px!important}.gtbl tbody tr[data-act]{cursor:pointer}.gtbl tbody tr[data-act]:hover td{background:var(--soft)}.gtbl tbody tr.is-sel td{background:var(--sel)!important}.t2tbl tr.kid td:first-child{padding-left:32px;position:relative}.t2dec{font-size:12px;color:var(--ink);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t2dec b{color:var(--accent);font-weight:700;margin-right:5px}
+.aical{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--surface);max-width:320px;display:flex;flex-direction:column;gap:6px}.acg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.acw{font-size:12px;color:var(--muted);padding:4px 0}.acd{font:inherit;font-size:14px;padding:7px 0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);cursor:pointer}.acd:hover,.acd:focus-visible{background:var(--accent-soft);border-color:var(--accent)}.acd.we{color:var(--late-fg)}.acd.past{opacity:.45}.acd.now{border-color:var(--ink);font-weight:700}
+:root[data-theme="light"]{color-scheme:light!important}:root[data-theme="dark"]{color-scheme:dark!important}:root[data-theme="light"] input,:root[data-theme="light"] select{color-scheme:light}:root[data-theme="dark"] input,:root[data-theme="dark"] select{color-scheme:dark}input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:1}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(24px,env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font-size:13px;z-index:200;max-width:90vw;box-sizing:border-box;text-align:center;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .loading{padding:60px 20px;text-align:center;color:var(--muted)}
 .form{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -518,7 +520,7 @@ button.t2grp{cursor:pointer}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="./web.js?v=20fc9a3483"></script>
+<script src="./web.js?v=851fdbe25b"></script>
 
 <script>
 (() => {
@@ -2082,7 +2084,10 @@ A.paneTgl = d => { const k = d.k; paneLoad(); if (!PANES[k] || !ui.panes) return
   else return;
   paneSave(); applyPanes(); schedule(); if (k === 'ai' && paneOn('ai')) setTimeout(() => { const q = document.getElementById('askq'); if (q) q.focus(); }, 30); };
 let wasNarrow = isNarrow(); window.addEventListener('resize', () => { if (isNarrow() !== wasNarrow) { wasNarrow = isNarrow(); applyPanes(); schedule(); } });
+function goMine(auto){ if (!auto) { t2Pick(null); ui.t2scope = 'mine'; ui.tdr = false; } if (!(auto && isNarrow())) paneOpen('task'); schedule(); if (!auto) requestAnimationFrame(() => { const b = document.getElementById('taskbody'); if (b) b.scrollTop = 0; }); }
 function openRoute(h, auto){ const r = String(h || '').replace(/^#/, ''); if (!r) return;
+  if (r === 'mywork' && myworkOff() && myPid()) return goMine(auto);
+  if (!isNarrow() && genTaskR(r)) { paneOpen('task'); ui.tdr = true; return route() === r ? schedule() : go(r); }
   if (auto && isNarrow()) { if (route() !== r) ui.stay = true; } else paneOpen('flow');
   if (route() === r) { schedule(); if (/^p-[a-z0-9]+-req$/.test(r)) reqTurnFocus(); } else go(r); }
 
@@ -2609,7 +2614,7 @@ function askRender(pending){
     if (m.role === 'user') { b.className = 'msg-u'; b.textContent = m.text; }
     else { b.className = 'msg-a' + (m.nosave ? ' nosave' : '') + (m.off ? ' off' : '');
       const t = document.createElement('div'); t.className = 'a'; t.textContent = String(m.text || '').replace(/아래 화면에서/g, `${flowWhere()}에서`); b.append(t);
-      if (m.opened && typeof m.opened.href === 'string') { const o = document.createElement('div'); o.className = 'aiopened'; const a = document.createElement('a'); a.href = m.opened.href; a.dataset.act = 'aiGo'; a.dataset.h = m.opened.href; a.textContent = cutLabel(m.opened.label || '화면', 30); o.append(`${flowWhere()}에 열었어요: `, a); b.append(o); }
+      if (m.opened && typeof m.opened.href === 'string') { const o = document.createElement('div'); o.className = 'aiopened'; const a = document.createElement('a'); a.href = m.opened.href; a.dataset.act = 'aiGo'; a.dataset.h = m.opened.href; a.textContent = cutLabel(m.opened.label || '화면', 30); o.append(m.opened.href === '#mywork' ? '화면을 열었어요: ' : /^#g-/.test(m.opened.href) || genTaskR(m.opened.href.slice(1)) ? '내 업무 목록에 열었어요: ' : `${flowWhere()}에 열었어요: `, a); b.append(o); }
       if (m.card && m.card.kind === 'proj') b.append(projCard(m.card, idx));
       if (m.card && m.card.kind === 'sub') b.append(subCard(m.card, idx));
       if (m.card && m.card.kind === 'ask') b.append(askCard(m.card, idx));
@@ -2642,6 +2647,7 @@ function routeLabel(h){ const r = String(h || '').replace(/^#/, ''); let x;
   if ((x = r.match(/^eco-new-([a-z0-9]+)$/)) && S.products[x[1]]) return `${S.products[x[1]].name} 설계 변경 요청`;
   if ((x = r.match(/^s-([a-z0-9]+)$/)) && S.subtasks[x[1]]) return `할 일 "${cutLabel(S.subtasks[x[1]].text, 20)}"`;
   if (r === 'people') return '사람, 부서 설정';
+  if (r === 'mywork' && myworkOff()) return '내 업무 목록';
   return bgName(r); }
 const aiRoute = (h, hrefs) => { if (typeof h !== 'string') return null; if ((h.startsWith('https://') || h.startsWith('/_blob/')) && hrefs && hrefs.has(h)) return h; const r = routeOk(h); return r ? '#' + r : null; };
 function localFind(q){
@@ -2841,7 +2847,12 @@ function subPlaceCands(c){ const open = list('milestones').filter(msSubOpen); co
   const gx = list('gens').filter(genAdd).sort((a, b) => String(b.at).localeCompare(String(a.at))); const gHit = gx.filter(g => normT(c.q || '').includes(normT(g.name))); const gs = (gHit.length ? gHit : gx).slice(0, 2).map(g => ({ m: { id: 'g-' + g.id }, label: `${cutLabel(g.name, 16)} (일반)` }));
   xs = xs.slice(0, gs.length ? 3 : 4); const many = new Set(xs.map(m => m.projectId)).size > 1;
   const ms = xs.map(m => ({ m, label: `${m.code} ${cutLabel(m.name, 14)}${many ? ` (${cutLabel((S.projects[m.projectId] || {}).name, 10)})` : ''}` })); return gHit.length ? gs.concat(ms) : ms.concat(gs); }
+const moOnly = q => { const s = String(q || ''); if (/\d\s*일(?!정)|\d{4}-\d{1,2}-\d|\d\/\d/.test(s)) return 0; const xs = [...s.matchAll(/(\d{1,2})\s*월(?!\s*(말|초|중|마지막|첫|\d))/g)]; const n = xs.length ? Number(xs[xs.length - 1][1]) : 0; return n >= 1 && n <= 12 ? n : 0; };
+const moEnd = (y, n) => { const d = new Date(y, n, 0); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() - 1); return ymd(d); };
 function dateQ(c, t, pre, key){ if (t.dateOk) return null; const d = t.due; const wk = c.wk; const ok = v => { t.due = v; t.dateOk = true; };
+  const mo = c.op === 'edit' && d ? moOnly(c.q) : 0;
+  if (mo && Number(d.slice(5, 7)) === mo) { const y = Number(d.slice(0, 4)); const e = moEnd(y, mo); const o = String((S.subtasks[c.id] || {}).due || '').slice(8, 10); const same = o && Number(o) <= new Date(y, mo, 0).getDate() ? `${d.slice(0, 8)}${o}` : '';
+    return { key, text: `${pre}${mo}월 며칠까지로 할까요?`, opts: [{ label: `${mo}월 마지막 평일, ${dayLabel(e)}`, go: () => ok(e) }, ...(same && same !== e && same >= today() ? [{ label: `지금처럼 ${Number(o)}일, ${dayLabel(same)}`, go: () => ok(same) }] : []), { label: '직접 고르기', free: 'date' }], free: v => ok(v) }; }
   if (wk && (!d || d === wk.a || d === wk.b)) return { key, text: `${pre}오늘이 ${WD[new Date(today() + 'T00:00:00').getDay()]}요일이라 "이번 주 ${wk.day}요일"이 헷갈려요. 언제까지로 할까요?`,
     opts: [{ label: dayLabel(wk.b), go: () => ok(wk.b) }, { label: `${dayLabel(wk.a)}, 이미 지남`, go: () => ok(wk.a) }, { label: '직접 고르기', free: 'date' }], free: v => ok(v) };
   if (d && d < today()) { const n = nextSame(d); return { key, text: `${pre}마감일 ${dayLabel(d)}${jong(md(d)) ? '은' : '는'} 이미 지났어요. 언제까지로 할까요?`,
@@ -2906,18 +2917,27 @@ function subQCard(c, i, qs, d){ const q = qs[0]; const asked = c.asked || 0; con
   const pn = v => subPlaceName(genPl(v) ? { genId: genPl(v).id } : { msId: v });
   const sum = c.op === 'add' ? c.rows.map(r => `<div class="mini" style="color:var(--ink)">할 일 <b>${esc(r.text || '?')}</b> · 넣을 곳 <b>${r.place ? esc(pn(r.place)) : '?'}</b> · 담당 <b>${r.ownerBad ? '?' : esc(r.owner ? plabel(r.owner) : '?')}</b>${r.due && r.dateOk ? ` · 마감 <b>${dayLabel(r.due)}</b>` : ''}</div>`).join('')
     : (c.picked || (c.alts || []).length < 2) && S.subtasks[c.id] ? `<div class="mini" style="color:var(--ink)"><b>${esc(S.subtasks[c.id].text)}</b> · ${subInfo(S.subtasks[c.id])}</div>` : '';
-  const free = c.free === q.key ? `<div class="row" style="gap:6px">${c.freeType === 'place' ? `<select id="asq-${i}" aria-label="넣을 곳">${subPlaceOpts('', true)}</select>` : `<input type="date" id="asq-${i}" aria-label="날짜">`}<button type="button" class="btn sm" data-act="aiSubFree" data-i="${i}" data-key="${esc(q.key)}">이걸로</button></div>` : '';
+  const free = c.free === q.key ? `<div class="row" style="gap:6px">${c.freeType === 'place' ? `<select id="asq-${i}" aria-label="넣을 곳">${subPlaceOpts('', true)}</select>` : `<span class="mini">또는 직접 쓰기</span><input type="date" id="asq-${i}" aria-label="날짜">`}<button type="button" class="btn sm" data-act="aiSubFree" data-i="${i}" data-key="${esc(q.key)}">이걸로</button></div>` : '';
+  const pick = free && c.freeType === 'date' ? aiCal(c, i, q) : '';
   d.innerHTML = `<h3>${c.op === 'add' ? '할 일 추가' : c.op === 'edit' ? '할 일 고치기' : '할 일 지우기'} · 몇 가지만 물어볼게요</h3>
 <div class="aisteps" aria-label="순서">${Array.from({ length: n }, (_, k) => `<span class="${k === asked ? 'now' : ''}">질문 ${k + 1}${k < asked ? ' ✓' : ''}</span>`).join('<i>›</i>')}<i>›</i><span>최종 확인</span></div>
 ${sum ? `<div class="aisub">${sum}</div>` : ''}
-<div class="aiask"><b>${esc(q.text)}</b><div class="aiqopts">${q.opts.map((o, k) => `<button type="button" class="btn sm${o.free ? ' ghost' : ''}" data-act="aiSubAns" data-i="${i}" data-k="${k}" data-l="${esc(o.label)}" data-key="${esc(q.key)}">${k + 1}. ${esc(o.label)}</button>`).join('')}</div>${free}
+<div class="aiask"><b>${esc(q.text)}</b><div class="aiqopts">${q.opts.map((o, k) => `<button type="button" class="btn sm${o.free ? ' ghost' : ''}" data-act="aiSubAns" data-i="${i}" data-k="${k}" data-l="${esc(o.label)}" data-key="${esc(q.key)}">${k + 1}. ${esc(o.label)}</button>`).join('')}</div>${pick}${free}
 <span class="mini">버튼을 누르거나 대화창에 번호(1, 2…)를 써도 돼요. <button type="button" class="btn sm ghost" data-act="aiSubNo" data-i="${i}">그만하기</button></span></div>`;
   return d; }
 const askKeep = () => { askSave(); askRender(); };
 A.aiSubAns = d => { const c = cardAt(d.i); if (!c || c.state !== 'open') return; const q = subQs(c)[0]; if (!q || q.key !== d.key) return askKeep(); const o = d.l ? q.opts.find(z => z.label === d.l) : q.opts[Number(d.k)]; if (!o) return askKeep();
   if (o.nw) { A.aiMkForm({ v: 'gen' }); return toast('프로젝트를 만든 뒤 이 질문에서 고르면 돼요.'); }
-  if (o.free) { c.free = q.key; c.freeType = o.free; askKeep(); setTimeout(() => { const e = document.getElementById(`asq-${d.i}`); if (e) e.focus(); }, 50); return; }
+  if (o.free) { c.free = q.key; c.freeType = o.free; c.calM = null; askKeep(); setTimeout(() => { const e = document.getElementById(`asq-${d.i}`); if (e) e.focus(); }, 50); return; }
   o.go(); c.asked = (c.asked || 0) + 1; c.free = null; askKeep(); };
+const aiCalOld = (c, q) => { const t = c.op === 'edit' ? c.set : (c.rows || [])[Number(q.key.slice(4)) || 0]; return (t && t.due) || ''; };
+function aiCal(c, i, q){ const cur = aiCalOld(c, q); const mo = c.calM || (cur || today()).slice(0, 7); const [y, n] = mo.split('-').map(Number); const first = new Date(y, n - 1, 1).getDay(); const last = new Date(y, n, 0).getDate(); const mv = (k, l, a) => `<button type="button" class="btn sm ghost" data-act="aiCalMove" data-i="${i}" data-m="${ymd(new Date(y, n - 1 + k, 1)).slice(0, 7)}" aria-label="${a}">${l}</button>`;
+  let cells = WD.map(w => `<span class="acw">${w}</span>`).join('') + '<span></span>'.repeat(first);
+  for (let k = 1; k <= last; k++) { const v = `${mo}-${pad(k)}`; const wd = (first + k - 1) % 7; cells += `<button type="button" class="acd${wd === 0 || wd === 6 ? ' we' : ''}${v < today() ? ' past' : ''}${v === today() ? ' now' : ''}" data-act="aiCalPick" data-i="${i}" data-key="${esc(q.key)}" data-v="${v}" aria-label="${dayLabel(v)}">${k}</button>`; }
+  return `<div class="aical"><div class="between">${mv(-1, '◀', '이전 달')}<b>${y}년 ${n}월</b>${mv(1, '▶', '다음 달')}</div><div class="acg">${cells}</div><span class="mini">날짜를 누르면 골라져요. 저장 전에 한 번 더 확인해요.</span></div>`; }
+A.aiCalMove = d => { const c = cardAt(d.i); if (!c || c.state !== 'open' || !/^\d{4}-\d{2}$/.test(d.m)) return; c.calM = d.m; askKeep(); };
+A.aiCalPick = d => { const c = cardAt(d.i); if (!c || c.state !== 'open') return; const q = subQs(c)[0]; if (!q || q.key !== d.key || !q.free) return askKeep(); const v = DATE_OK(d.v); if (!v) return; q.free(v); c.asked = (c.asked || 0) + 1; c.free = null; c.calM = null; askKeep(); };
+document.addEventListener('click', ev => { const e = ev.target; if (e && e.matches && e.matches('input[type=date]') && !e.disabled && !e.readOnly) { try { e.showPicker(); } catch (x) {} } });
 A.aiSubFree = d => { const c = cardAt(d.i); if (!c || c.state !== 'open') return; const q = subQs(c)[0]; if (!q || q.key !== d.key || !q.free) return askKeep(); const v = val(`asq-${d.i}`);
   if (!v) return warn(c.freeType === 'place' ? '넣을 곳을 골라 주세요.' : '날짜를 골라 주세요.');
   if (c.freeType === 'place' && !subPlaceOk(v)) return warn('거기에는 넣을 수 없어요.');
@@ -2995,6 +3015,7 @@ function aiApply(r, q, hrefs){
   if (CREATE_RX.test(q) && !HOWTO_RX.test(q) && !isHow(q)) return { role: 'assistant', text: ASK_TEXT, card: mkNew({}, q), links: [] };
   let change = r.change && typeof r.change === 'object' ? r.change : null;
   if (!change && CHANGE_RX.test(q) && !CREATE_RX.test(q) && !isHow(q)) change = { route: r.open || null };
+  if (change && /(\?|까요|알려 ?주)/.test(text) && !/(바꿨|미뤘|옮겼|고쳤|지웠|추가했|저장했|변경했|승인했|배정했|등록했|만들었|처리했|완료했)/.test(text)) return { role: 'assistant', text: `${text}\n(아직 바꾼 것은 없어요.)`, links: items.slice(0, 6) };
   if (change) return aiChange(change, text, items, q, hrefs);
   const f = r.filter && typeof r.filter === 'object' ? r.filter : null;
   if (f) { if (typeof f.mine === 'boolean') ui.t2scope = f.mine ? 'mine' : 'all'; if (T2SCOPES.includes(f.scope)) ui.t2scope = f.scope === 'team' && !t2TeamOk() ? 'all' : f.scope; if ('project' in f) { const pr = String(f.project || '').replace(/^#?p-/, '').replace(/^#/, ''); ui.t2proj = pr && (S.projects[pr] || genPl(pr)) ? pr : null; } }
@@ -3013,11 +3034,12 @@ async function askRun(q){
   const rules = `너는 회사 업무관리 시스템 안의 도우미다. 질문한 직원과 이어서 대화한다. 직원은 컴퓨터에 익숙하지 않을 수 있다. 아래 [데이터]와 [사용 안내]만 근거로 쉬운 한국어 존댓말로 짧게 답한다(3~6문장, 단계는 1. 2. 3.). 앞선 대화의 "그거", "거기", "그 사람" 같은 말은 앞 대화에서 찾아 이해한다. 데이터에 없는 것은 지어내지 말고 "시스템에서 찾지 못했어요"라고 말한다. 너는 승인, 배정, 데이터 변경을 직접 할 수 없다. 필요하면 어느 화면에서 무엇을 누르는지 알려 준다. 예외는 새 프로젝트 만들기와 세부 할 일 추가·고치기·지우기뿐이고, 이것도 너는 카드만 만들고 사람이 확인해야 저장된다.
 누가 승인했는지 물으면 projects[].startApproved, reqs[].approvedBy와 checks, milestones[].approvedBy, ecos[].headApproved·mpApproved, projects[].decisions를 보고 이름과 날짜로 답한다. 기록이 없으면 없다고 말한다.
 자료를 찾아 달라고 하면 files에서 이름, 파일명, 위치가 맞는 것을 골라 어디에 있는지 말하고 items에 open(있으면)과 page를 넣는다.
-화면 보여 주기: 이 페이지는 네 답을 보고 오른쪽 프로젝트 흐름 화면에 화면을 열고, 가운데 내 업무 목록의 업무 줄을 표시할 수 있다. route는 데이터에 나온 href 값 그대로 쓴다(예: "#p-…", "#m-…", "#eco-…", "#prod-…", "#mywork"). 데이터에 없는 route는 절대 만들지 않는다.
+화면 보여 주기: 이 페이지는 네 답을 보고 오른쪽 프로젝트 흐름 화면에 화면을 열고, 가운데 내 업무 목록의 업무 줄을 표시할 수 있다. route는 데이터에 나온 href 값 그대로 쓴다(예: "#p-…", "#m-…", "#eco-…", "#prod-…", "#mywork" = 내 업무 목록). 데이터에 없는 route는 절대 만들지 않는다.
 - "어디까지 왔어", "보여줘", "열어줘"처럼 무엇을 보고 싶어 하면 open에 가장 맞는 화면 하나를 넣는다. 제품 이름으로 물으면 그 제품의 진행 중인 프로젝트 화면을 연다.
 - 업무 목록을 물으면(예: 내 마감 지난 업무) highlight에 그 업무들의 id("m-…")를 넣고, 내 업무면 filter.scope를 "mine"으로, 우리 팀 업무면 "team"으로, 한 프로젝트면 filter.project에 그 프로젝트 href를 넣는다. 데이터의 milestones[].mine, late, group(지금 할 것/다음에 할 것/끝난 것)을 본다. 사람에게 말할 때도 "수행 중/수행 전/완료" 대신 이 이름을 쓴다.
 - items에는 답에 나온 것마다 열기 버튼을 하나씩 넣는다(0~6개).
-- 승인, 반려, 마감일 변경, 담당 배정, 파일 올리기, 시작일 바꾸기, 삭제처럼 무엇을 바꾸거나 저장해 달라고 하면 절대 했다고 말하지 않는다. change를 채우고(route = 그 버튼이 있는 화면), answer에는 어느 화면에서 어떤 버튼을 누르면 되는지만 짧게 쓴다.
+- 할 일(id가 "s-…"인 것: 세부 할 일, 일반 프로젝트의 할 일, 프로젝트 미정인 일)의 이름·담당·날짜·상태를 바꾸거나 미뤄 달라고 하면 change를 쓰지 말고 아래 예외 2의 sub edit를 채운다. "3월로 미뤄"처럼 달만 말하면 네가 며칠인지 묻지 말고 set.due에 그 달 마지막 날을 넣는다(며칠로 할지는 페이지가 버튼으로 묻는다).
+- 할 일이 아닌 업무("m-…")나 프로젝트의 승인, 반려, 마감일 변경, 담당 배정, 파일 올리기, 시작일 바꾸기, 삭제처럼 무엇을 바꾸거나 저장해 달라고 하면 절대 했다고 말하지 않는다. change를 채우고(route = 그 버튼이 있는 화면), answer에는 어느 화면에서 어떤 버튼을 누르면 되는지만 짧게 쓴다.
 - 예외: 새 프로젝트를 만들어 달라고 하면 change 대신 create를 채운다: {"kind": "project"(제품을 개발하거나 바꾸는 일) 또는 "general"(개발이 아닌 일: 물품 수배, 논문 작성, 행사 준비 등) 또는 "ask"(어느 쪽인지 분명하지 않음), "name": 프로젝트 이름("프로젝트"라는 말은 빼고, 말에 없으면 ""), "goal": 목표나 설명(말에 없으면 ""), "problem": 말한 문제점과 맞는 problems[].id 또는 null, "start": 프로젝트 시작일 "YYYY-MM-DD" 또는 "", "due": 프로젝트 마감일 또는 "", "items": 말한 할 일마다 {"text": 할 일, "owner": people[].id(회사 누구나, 못 찾으면 말한 이름 그대로, 말 안 하면 ""), "start": "", "due": "", "state": "pre"(수행 전)|"doing"(수행 중)|"done"(완료)}}. 날짜는 today 기준으로 앞으로 올 날짜로 바꾼다(12월에 "1월 10일"이면 다음 해). 종류가 헷갈리면 네가 묻지 말고 kind "ask"로 두면 페이지가 버튼으로 묻는다. 방금 만들려던 일반 프로젝트에 할 일을 더 말하면(아직 저장 전) 앞에서 말한 것까지 합쳐 create를 다시 채우고, 이미 generalProjects에 있으면 sub add를 쓴다. 이름·목표는 직원 말에서만 가져오고 지어내지 않는다. 너는 저장하지 않는다. 페이지가 확인 카드를 보여 주고 사람이 [만들기]를 눌러야 저장된다. answer에는 "아래 카드를 확인하고 [만들기]를 눌러 주세요"처럼 쓰고, 빠진 것(이름이나 목표)이 있으면 카드에 적어 달라고 한다. 고른 문제점의 canMakeProject가 false면 아직 부서 합의 전이라 연결은 안 된다고 말한다. 만드는 방법을 묻기만 하면(예: "프로젝트는 어떻게 만들어?") create를 채우지 않고 방법만 알려 준다.
 - 일반 프로젝트를 물으면("논문 작성 어디까지 됐어?") generalProjects의 progress와 tasks를 보고 완료·수행 중·수행 전을 나눠 답하고 open에 그 href("#g-…")를 넣는다. 일반 프로젝트에는 단계나 승인이 있다고 말하지 않는다. 일반 프로젝트의 이름·날짜·책임자 바꾸기, 끝내기, 지우기를 시키면 change에 그 href를 넣는다.
 - 예외 2: 할 일(업무 안의 세부 할 일, 일반 프로젝트의 할 일, 프로젝트 미정인 일)을 추가·고치기·지우기 해 달라고 하면 change 대신 sub를 채운다. 너는 저장하지 않는다: 페이지가 확인 카드를 보여 주고 카드 맨 아래 "이대로 ○○할까요?"에 사람이 [네]를 눌러야 저장된다. 절대 했다고 말하지 말고 answer는 "아래 카드가 맞는지 확인해 주세요."처럼 짧게 쓴다.
@@ -3025,7 +3047,7 @@ async function askRun(q){
   고치기: {"op": "edit", "id": subs[].id 또는 generalProjects[].tasks[].id 또는 offProject[].id("s-…"), "set": {바꿀 칸만: text, place, owner, state, start, due, desc}}. 지우기: {"op": "del", "id": "s-…"}. canEdit이 false면 sub를 채우지 말고 누가 바꿀 수 있는지(업무 안의 할 일은 적은 팀, 일반 프로젝트는 책임자·그 일의 담당·적은 사람) 답한다. 같은 이름이 여러 개면 그중 하나의 id를 넣는다(페이지가 어느 것인지 되묻는다).
   지운 것을 다시 살려 달라고 하면 subHistory에서 찾아 같은 내용으로 add를 채운다.
 - 할 일로 알아듣기 (사용자 지적 2026-12-19: "영업팀에서 나한테 자료 좀 달래 → 큐어젯 매뉴얼 → 프로젝트 해당 없어 별개의 일"에 카드를 안 만들고 화면에서 직접 적으라고 함): "추가해 줘"라고 하지 않아도 직원이 해야 할 일을 말하면(예: "○○팀에서 나한테 ○○ 달래", "○○ 해야 해", "○○ 부탁받았어", "○○ 보내 줘야 해") 할 일로 보고 sub add 카드를 먼저 채운다. "○○에서 나한테 ○○ 달래"는 그 팀이 나에게 달라고 한 것이므로 할 일은 "○○팀에 ○○ 전달"이고 담당은 me다. 자료 이름이 files에 있으면 위치도 answer에 알려 주되 카드는 그대로 채운다. 할 일 이름은 앞선 대화에서 나온 말을 모아 짧게 만든다(예: "영업팀에 큐어젯 매뉴얼 전달").
-- 되묻은 뒤 직원이 짧게 답하면(예: "프로젝트 해당 없어", "별개의 일", "W4에", "다음 주 금요일까지") 그 답만 보지 말고 앞선 대화 전체에서 할 일, 담당, 날짜를 모아 sub add 카드를 바로 채운다. "프로젝트 해당 없어", "별개의 일", "프로젝트랑 상관없어"는 place를 ""로 두고 카드를 채운다(페이지가 넣을 곳을 묻고, 새 일반 프로젝트도 만들 수 있다). 이미 말한 내용을 다시 말해 달라고 하거나, 화면에서 직접 적으라고만 안내하지 않는다.
+- 되묻은 뒤 직원이 짧게 답하면(예: "프로젝트 해당 없어", "별개의 일", "W4에", "다음 주 금요일까지") 그 답만 보지 말고 앞선 대화 전체에서 할 일, 담당, 날짜를 모아 sub add 카드를 바로 채운다. 있는 할 일을 고치던 중이었으면(예: "3월 며칠로 바꿀까요?"에 "20일") sub edit 카드를 바로 채운다. "프로젝트 해당 없어", "별개의 일", "프로젝트랑 상관없어"는 place를 ""로 두고 카드를 채운다(페이지가 넣을 곳을 묻고, 새 일반 프로젝트도 만들 수 있다). 이미 말한 내용을 다시 말해 달라고 하거나, 화면에서 직접 적으라고만 안내하지 않는다.
 - 업무 안의 할 일은 다른 팀에 일을 줄 수 없지만(일반 프로젝트는 된다), 다른 팀이 부탁한 일을 내 할 일로 적는 것은 된다.
 - 이력 묻기: "어디 갔어", "지웠어?", "누가 바꿨어", "언제 끝냈어"처럼 세부 할 일의 행방을 물으면 subHistory(최근 순)를 보고 언제, 누가, 무엇을 했는지(지움/옮김/고침, AI 대화로인지 화면에서인지) 답한다. 옮겼으면 지금 있는 곳(nowExists가 true면 items에 그 id로 열기 버튼)을 알려 준다. 이력에 없으면 없다고 말한다.
 매번 답은 JSON 하나로만:{"answer": "답 문장", "open": "프로젝트 흐름 화면에 열 route 또는 null", "items": [{"label": "버튼에 쓸 짧은 말", "route": "route 또는 파일 open 값"}], "highlight": ["m-…"], "filter": {"scope": "mine"(내 것만) 또는 "team"(우리 팀) 또는 "all"(전체) 또는 null, "project": "#p-… 또는 #g-… 또는 null"} 또는 null, "change": null 또는 {"what": "하려는 일", "route": "버튼이 있는 화면 route"}, "create": null 또는 {"kind": "project|general|ask", "name": "", "goal": "", "problem": null, "start": "", "due": "", "items": []}, "sub": null 또는 위 세부 할 일 모양}
