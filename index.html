@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head><body>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=7d5c8b1431"></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=7b6f81bda4"></script>
 <title>업무관리 시스템</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -433,6 +433,7 @@ button.t2grp{cursor:pointer}
 @media (max-width:760px){.t2gh .mini{display:none}.t2gh .t2car{margin-left:auto}}
 @media (max-width:759px){.t2tbl th:nth-child(3),.t2tbl tbody tr:not(.pin) td:nth-child(3),.t2tbl tbody tr.pin td.num:nth-child(3){display:table-cell;visibility:hidden;padding:0;font-size:0;border-left:0;border-right:0}}
 
+[hidden]{display:none!important}
 :root[data-theme="light"] .fst.ok{color:#1B7A4B}:root[data-theme="light"] .fst.need{color:#96500C}:root[data-theme="light"] .fst.wait{color:#2C60B8}
 :root[data-theme="light"] .gt-tlab,:root[data-theme="light"] .sun .cal-n,:root[data-theme="light"] .cal-w.sun{color:#C23B3B}:root[data-theme="light"] .sat .cal-n,:root[data-theme="light"] .cal-w.sat{color:#2C60B8}:root[data-theme="light"] .cal-c.td .cal-n{background:#C23B3B;color:#fff}
 :root[data-theme="light"] .t2blk{box-shadow:0 1px 2px rgba(0,0,0,.05)}:root[data-theme="light"] .t2gh:hover{filter:none}
@@ -521,7 +522,7 @@ button.t2grp{cursor:pointer}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="./web.js?v=7d5c8b1431"></script>
+<script src="./web.js?v=7b6f81bda4"></script>
 
 <script>
 (() => {
@@ -1506,9 +1507,9 @@ V.part = id => {
 V.econew = (prodId, projId) => {
   const x = S.products[prodId]; if (!x) return notFound(); const parts = list('parts').filter(pt => pt.productId === prodId).sort((a,b) => String(a.code).localeCompare(String(b.code)));
   const pjs = list('projects').filter(p => p.productId === prodId && p.state !== 'done');
-  return header(ui.ecoFrom && S.projects[ui.ecoFrom] ? `<a href="#projects">프로젝트 현황</a>  /  <a href="#p-${ui.ecoFrom}-hist">${esc(S.projects[ui.ecoFrom].name)}</a>  /  양산 후 설계 변경 요청` : `<a href="#products">판매 제품</a>  /  <a href="#prod-${prodId}">${esc(x.name)}</a>  /  설계 변경 요청`, '설계 변경 요청', '', `변경 파일을 다 올려야 ${short(ecoHead(myPid()))} 승인이 요청되고, 양산 후 변경은 양산 적용 승인과 적용 시점까지 정해야 양산에 들어가요.`) +
-  (() => { const isDev = !!(projId && !ui.ecoFrom); const p0 = parts.find(pt => pt.id === ui.ecoPart) || parts[0]; const nx = p0 ? nextRev(p0.massRev) : '';
-  return `<section class="card" style="max-width:760px"><label class="f">구분<select id="en-kind" data-change="ecoKind"><option value="mp" ${isDev?'':'selected'}>양산 후 설계 변경</option><option value="dev" ${isDev?'selected':''}>개발 중 설계 변경 (프로젝트)</option></select></label><label class="f" id="en-proj-wrap" ${isDev ? '' : 'hidden'}>프로젝트 (개발 중 변경이면 꼭 골라 주세요)<select id="en-proj"><option value="">없음</option>${pjs.map(p => `<option value="${esc(p.id)}" ${p.id===projId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><div class="grid"><label class="f">대상 부품<select id="en-part" data-change="ecoPart">${parts.map(pt => `<option value="${esc(pt.id)}" data-next="${esc(nextRev(pt.massRev))}" ${pt.id===(p0||{}).id?'selected':''}>${esc(pt.code)} ${esc(pt.name)} (지금 ${esc(pt.massRev||'')})</option>`).join('')}</select></label><label class="f">바뀔 버전 (Rev)<input id="en-rev" value="${esc(nx)}" placeholder="${esc(nx || 'Rev.B')}"></label></div><label class="f">사유<textarea id="en-why"></textarea></label><div class="f"><span>꼭 올릴 변경 파일</span>${listInput('en-files', ['변경 도면', '시험 결과'], '예: 변경 도면 (쓰고 Enter)')}</div><div class="kv"><span class="k">승인</span><span class="v">설계 변경 승인: ${esc(short(headOf('개발')))}  /  양산 적용 승인 (양산 후 변경만): ${esc([headOf('생산'), headOf('품질')].filter(Boolean).map(short).join(', '))}</span></div><div class="row"><button class="btn" data-act="ecoSave" data-id="${prodId}">요청 만들기</button></div></section>`; })();
+  return header(ui.ecoFrom && S.projects[ui.ecoFrom] ? `<a href="#projects">프로젝트 현황</a>  /  <a href="#p-${ui.ecoFrom}-hist">${esc(S.projects[ui.ecoFrom].name)}</a>  /  양산 후 설계 변경 요청` : `<a href="#products">판매 제품</a>  /  <a href="#prod-${prodId}">${esc(x.name)}</a>  /  설계 변경 요청`, `${esc(x.name)} 설계 변경 요청`, '', `변경 파일을 다 올려야 ${short(ecoHead(myPid()))} 승인이 요청되고, 양산 후 변경은 양산 적용 승인과 적용 시점까지 정해야 양산에 들어가요.`) +
+  (() => { const onlyMp = !pjs.length || !!ui.ecoFrom; const isDev = !onlyMp && (ui.ecoKind ? ui.ecoKind === 'dev' : !!projId); const p0 = parts.find(pt => pt.id === ui.ecoPart) || parts[0]; const nx = p0 ? nextRev(p0.massRev) : '';
+  return `<section class="card" style="max-width:760px">${onlyMp ? '<div class="kv"><span class="k">구분</span><span class="v">양산 후 설계 변경</span></div><input type="hidden" id="en-kind" value="mp">' : `<label class="f">구분<select id="en-kind" data-change="ecoKind"><option value="mp" ${isDev?'':'selected'}>양산 후 설계 변경</option><option value="dev" ${isDev?'selected':''}>개발 중 설계 변경 (프로젝트)</option></select></label>`}<label class="f" id="en-proj-wrap" ${isDev ? '' : 'hidden'}>어느 프로젝트에서 바꾸나요?<select id="en-proj"><option value="">골라 주세요</option>${pjs.map(p => `<option value="${esc(p.id)}" ${p.id===projId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><div class="grid"><label class="f">대상 부품<select id="en-part" data-change="ecoPart">${parts.map(pt => `<option value="${esc(pt.id)}" data-next="${esc(nextRev(pt.massRev))}" ${pt.id===(p0||{}).id?'selected':''}>${esc(pt.code)} ${esc(pt.name)} (지금 ${esc(pt.massRev||'')})</option>`).join('')}</select></label><label class="f">바뀔 버전 (Rev)<input id="en-rev" value="${esc(nx)}" placeholder="${esc(nx || 'Rev.B')}"></label></div><label class="f">사유<textarea id="en-why"></textarea></label><div class="f"><span>꼭 올릴 변경 파일</span>${listInput('en-files', ['변경 도면', '시험 결과'], '예: 변경 도면 (쓰고 Enter)')}</div><div class="kv"><span class="k">승인</span><span class="v">설계 변경 승인: ${esc(short(ecoHead(myPid())))}  /  양산 적용 승인${onlyMp ? '' : ' (양산 후 변경만)'}: ${esc([headOf('생산'), headOf('품질')].filter(Boolean).map(short).join(', '))}</span></div><div class="row"><button class="btn" data-act="ecoSave" data-id="${prodId}">요청 만들기</button></div></section>`; })();
 };
 function nextRev(r){ const s = String(r || ''); const m = s.match(/^(.*?)([A-Za-z]|\d+)$/); if (!m) return s ? s + '-1' : 'Rev.A'; const t = m[2]; if (/\d+/.test(t)) return m[1] + (Number(t) + 1); if (t === 'Z' || t === 'z') return m[1] + t + 'A'; return m[1] + String.fromCharCode(t.charCodeAt(0) + 1); }
 V.eco = id => {
@@ -1667,7 +1668,7 @@ async function render(){
   drawTasks(); askMarkDone();
 }
 function reqTurnFocus(){ setTimeout(() => { const b = document.querySelector('#main tr.myturn .btn.mine'); if (!b) return; b.closest('tr').scrollIntoView({ block: 'center' }); b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 2400); }, 260); }
-function onEnter(r){ if (!/^eco-new-/.test(r)) { ui.ecoFrom = null; ui.ecoPart = null; }
+function onEnter(r){ ui.ecoKind = null; if (!/^eco-new-/.test(r)) { ui.ecoFrom = null; ui.ecoPart = null; }
   if (/^p-[a-z0-9]+-req$/.test(r)) reqTurnFocus();
   const pm = r.match(/^p-([a-z0-9]+)$/); if (pm && !(onEnter.last || '').startsWith('p-' + pm[1]) && !(onEnter.last || '').startsWith('m-')) delete ui.stageSel[pm[1]]; onEnter.last = r;
   const a = r.match(/^assign-([a-z0-9]+)$/); if (a) { const ms = S.milestones[a[1]]; if (ms && ms.assign && ms.assign.state === 'rejected' && ms.assign.byPid === me && !ms.assign.seen) upd('milestones', ms.id, { assign: { seen: true } }).catch(()=>{}); } }
@@ -2039,7 +2040,7 @@ CH.pTeam = async el => { const p = S.people[el.dataset.id] || {}; const v = el.v
 CH.pTitle = async el => { const p = S.people[el.dataset.id] || {}; const v = el.value.trim(); if (v === (p.title || '')) return; await upd('people', el.dataset.id, { title: v }); toast(`저장했어요. ${pname(el.dataset.id)}: ${v || '직함 없음'}`); };
 CH.actas = el => { actAs = el.value || null; schedule(); };
 CH.dlRev = () => { const date = val('dl-date') || today(); document.querySelectorAll('select[data-change="dlRev"]').forEach(s => { const pt = S.parts[s.dataset.part]; const w = document.getElementById(`dl-w-${s.dataset.part}`); if (pt && w) w.textContent = dlRevWarn(pt, s.value, date); }); ui.dlArm = null; const b = document.querySelector('[data-act="dlSave"]'); if (b) { b.textContent = '납품 기록 저장'; const e = b.nextElementSibling; if (e && e.classList.contains('errmsg')) e.remove(); } };
-CH.ecoKind = el => { const w = document.getElementById('en-proj-wrap'); if (w) w.hidden = el.value !== 'dev'; if (el.value !== 'dev') { const s = document.getElementById('en-proj'); if (s) s.value = ''; } };
+CH.ecoKind = el => { ui.ecoKind = el.value; const w = document.getElementById('en-proj-wrap'); if (w) w.hidden = el.value !== 'dev'; if (el.value !== 'dev') { const s = document.getElementById('en-proj'); if (s) s.value = ''; } };
 CH.ecoPart = el => { const o = el.selectedOptions && el.selectedOptions[0]; const nx = o ? o.dataset.next : ''; const r = document.getElementById('en-rev'); if (r && nx) { if (!r.value || r.value === r.dataset.auto || r.value === r.placeholder) r.value = nx; r.placeholder = nx; r.dataset.auto = nx; } };
 CH.pDept = async el => { const p = S.people[el.dataset.id] || {}; el.value = el.value.trim(); if (!el.value) { toast('부서를 적어 주세요.'); return schedule(); } if (el.value === p.dept) return; const tk = headTaken(el.value, p.role, el.dataset.id, ''); if (tk) { toast(tk); return schedule(); } await upd('people', el.dataset.id, { dept: el.value, team: '' }); toast(`저장했어요. ${pname(el.dataset.id)}: ${el.value} 부서`); };
 CH.pRole = async el => { const p = S.people[el.dataset.id] || {}; const tk = headTaken(p.dept, el.value, el.dataset.id); if (tk) { toast(tk); return schedule(); } await upd('people', el.dataset.id, { role: el.value }); toast(`저장했어요. ${pname(el.dataset.id)}: ${ROLE[el.value]}`); if (el.value === 'head') await handOver(el.dataset.id, p.dept); };
