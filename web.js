@@ -1,14 +1,14 @@
 /* 웹사이트용 연결 층: 로그인, 저장, 파일, AI. 업무 화면(v123) 코드는 그대로 두고 window.claude 자리만 채움 */
 (() => {
 const C = window.BAZ_CONFIG || {}; const URL0 = String(C.url || '').trim().replace(/\/+$/, ''); const KEY = String(C.key || '').trim();
-const SK = 'bazwork.session'; const DEPTS = window.BAZ_DEPTS || []; const ROLE = { member: '팀원', head: '팀장', dir: '부서장', ceo: '대표' };
+const SK = 'bazwork.session'; const ROLE = { member: '프로', head: '총괄·Manager', dir: '부문장', ceo: '대표' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = x => JSON.parse(JSON.stringify(x));
 const err = (code, msg) => Object.assign(new Error(msg || code), { code, webMsg: msg });
 const MSG = {
   not_member: '사용 권한이 없는 계정이에요. 관리자에게 확인해 주세요.', not_admin: '관리자만 할 수 있어요.', not_found: '이미 지워졌거나 없는 항목이에요. 새로고침해 주세요.',
   too_large: '내용이 너무 길어서 저장하지 못했어요. 나눠서 적어 주세요.', bad_email: '이메일 주소를 확인해 주세요.', no_name: '이름을 적어 주세요.', already_member: '이미 가입한 이메일이에요.',
-  person_taken: '그 사람은 이미 다른 계정과 연결됐거나 초대 중이에요.', no_dept: '부서와 직책을 골라 주세요.', role_taken: '그 부서 팀장(또는 대표)이 이미 있어요. "사람, 부서 설정"에서 먼저 바꾸거나, 이미 적힌 사람에서 골라 주세요.',
+  person_taken: '그 사람은 이미 다른 계정과 연결됐거나 초대 중이에요.', no_dept: '부서와 직책을 골라 주세요.', role_taken: '그 부서 책임자(또는 대표)가 이미 있어요. "사람, 부서 설정"에서 먼저 바꾸거나, 이미 적힌 사람에서 골라 주세요.',
   not_self: '내 권한은 내가 바꿀 수 없어요. 다른 관리자에게 부탁해 주세요.', not_empty: '이미 업무 자료나 다른 사용자가 있어서 넣지 않았어요. 자료 넣기는 맨 처음 한 번만 돼요.', no_me: '자료에서 나를 골라 주세요.',
   weak_password: '비밀번호는 8자 이상으로 만들어 주세요.', invite_required: '이 링크는 이미 썼거나 기간이 지났어요. 관리자에게 새 링크를 부탁해 주세요.' };
 let session = null, me = null, rows = {}, last = 0, members = [], subs = {}, started = false, pollT = null, polling = null, ready, readyP = new Promise(r => { ready = r; });
@@ -137,13 +137,13 @@ window.addEventListener('storage', ev => { if (ev.key === TK) setTheme(ev.newVal
 let dlg = null;
 function openDlg(html){ if (dlg) dlg.remove(); dlg = document.createElement('dialog'); dlg.className = 'wb-dlg'; dlg.innerHTML = `<div class="wb-col">${html}<div class="wb-m" role="status" aria-live="polite"></div></div>`; document.body.appendChild(dlg); dlg.addEventListener('close', () => { dlg.remove(); dlg = null; }); dlg.showModal(); return dlg; }
 const people = () => Object.entries(rows.people || {}).filter(([, x]) => !x.x).map(([id, x]) => Object.assign({ id }, x.d));
-const plab = p => `${p.name || (members.find(m => m.id === p.uid) || {}).name || '이름 없음'} (${p.dept} ${ROLE[p.role] || ''})`;
+const plab = p => `${p.name || (members.find(m => m.id === p.uid) || {}).name || '이름 없음'} (${[p.role === 'ceo' ? '' : p.dept, p.team, p.title || ROLE[p.role]].filter(Boolean).join(' ')})`;
 async function account(focus){ let adm = null; if (me.admin) { try { adm = await rpc('members_list'); } catch (e) { return say(e.webMsg || '열지 못했어요.'); } }
-  const free = people().filter(p => !p.uid); const blank = !Object.entries(rows).some(([c, o]) => c !== 'people' && Object.values(o).some(x => !x.x)); const d = openDlg(`<div class="wb-row sp"><h2>내 계정</h2><button class="wb-b g s" data-w="x">닫기</button></div>
+  const free = people().filter(p => !p.uid && !p.ex).sort((a, b) => (a.ord ?? 9999) - (b.ord ?? 9999)); const blank = !Object.entries(rows).some(([c, o]) => c !== 'people' && Object.values(o).some(x => !x.x)); const d = openDlg(`<div class="wb-row sp"><h2>내 계정</h2><button class="wb-b g s" data-w="x">닫기</button></div>
     <div class="wb-row sp"><span><b>${esc(me.name)}</b> <small style="color:var(--muted)">${esc(me.email)}${me.admin ? ' · 관리자' : ''}</small></span><span class="wb-row"><button class="wb-b g s" data-w="pw">비밀번호 바꾸기</button><button class="wb-b g s" data-w="out">로그아웃</button></span></div>
     ${adm ? `<section class="wb-sec"><h3>사람 초대</h3><p>링크를 만들어 본인에게 보내 주세요. 7일 안에 한 번만 쓸 수 있어요.</p><form id="wb-inv"><div class="wb-2"><label class="wb-f">이름<input name="name" required maxlength="40"></label><label class="wb-f">회사 이메일<input type="email" name="email" required></label></div>
       <label class="wb-f">시스템에 이미 적힌 사람인가요?<select name="person"><option value="">아니요, 새로운 사람</option>${free.map(p => `<option value="${esc(p.id)}">${esc(plab(p))}</option>`).join('')}</select></label>
-      <div class="wb-2" id="wb-new"><label class="wb-f">부서<select name="dept">${DEPTS.map(x => `<option>${esc(x)}</option>`).join('')}</select></label><label class="wb-f">직책<select name="role">${Object.entries(ROLE).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label></div>
+      <div class="wb-2" id="wb-new"><label class="wb-f">부서<select name="dept">${(window.BAZ_DEPTS || []).map(x => `<option>${esc(x)}</option>`).join('')}</select></label><label class="wb-f">직책<select name="role">${Object.entries(ROLE).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label></div>
       <label class="wb-ck"><input type="checkbox" name="admin"><span>관리자 권한도 주기 (사람 초대, 부서 설정, 프로젝트 삭제)</span></label><button class="wb-b" type="submit" style="align-self:flex-start">초대 링크 만들기</button></form><div id="wb-out"></div></section>
     <section class="wb-sec"><h3>쓰는 사람 ${adm.members.length}명</h3><div>${adm.members.map(m => `<div class="wb-li"><span>${esc(m.name)}${m.admin ? ' · 관리자' : ''}${m.active ? '' : ' · <b>사용 중지</b>'}${m.active && m.mail === false ? ' · 메일 확인 전' : ''}<small>${esc(m.email)}</small></span>${m.id === me.id ? '<small>나</small>' : `<span class="wb-row">${m.active ? `<button class="wb-b g s" data-w="reset" data-id="${esc(m.id)}">비밀번호 새로 만들기</button><button class="wb-b g s" data-w="adm" data-v="${m.admin ? 0 : 1}" data-id="${esc(m.id)}">${m.admin ? '관리자 빼기' : '관리자로'}</button><button class="wb-b g s" data-w="off" data-id="${esc(m.id)}">사용 중지</button>` : `<button class="wb-b g s" data-w="on" data-id="${esc(m.id)}">다시 쓰게 하기</button>`}</span>`}</div>`).join('')}
       ${adm.invites.map(i => `<div class="wb-li"><span>${esc(i.name)} · ${i.kind === 'reset' ? '비밀번호 링크 보냄' : '아직 가입 전'}<small>${esc(i.email)} · ${esc(new Date(i.until).toLocaleDateString('ko-KR'))}까지</small></span><button class="wb-b g s" data-w="cancel" data-id="${esc(i.email)}">링크 취소</button></div>`).join('')}</div></section>
