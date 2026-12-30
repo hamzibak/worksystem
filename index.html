@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head><body>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=9b41ea5c87"></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=3371c412f6"></script>
 <title>업무관리 시스템</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -521,7 +521,7 @@ button.t2grp{cursor:pointer}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="./web.js?v=9b41ea5c87"></script>
+<script src="./web.js?v=3371c412f6"></script>
 
 <script>
 (() => {
@@ -2611,7 +2611,8 @@ function askSync(){ const k = askKey(); if (askFor === k) return; askFor = k; if
   try { askLog = JSON.parse(localStorage.getItem(k) || '[]').slice(-20); } catch (e) { askLog = []; } if (!Array.isArray(askLog)) askLog = []; askLog.forEach(m => { if (m && m.card && m.card.state === 'saving') m.card.state = 'open'; }); askRender(); }
 const flowWhere = () => isNarrow() ? '프로젝트 흐름 화면' : '오른쪽 프로젝트 흐름 화면';
 const aiNoSave = () => `이 일은 말로 저장하지 못해요(말로는 새 프로젝트 만들기와 세부 할 일 추가·고치기·지우기만 돼요). ${flowWhere()}에서 버튼으로 해 주세요.`;
-const AI_OFF = 'AI를 쓸 수 없어요. 업무·프로젝트 흐름 화면의 버튼으로 할 수 있어요.';
+const AI_SOON = Date.now() < Date.parse('2027-01-02T00:00:00+09:00');
+const AI_OFF = AI_SOON ? 'AI 대화창은 1월 2일부터 열려요. 그때까지는 화면의 버튼으로 해 주세요.' : 'AI를 쓸 수 없어요. 업무·프로젝트 흐름 화면의 버튼으로 할 수 있어요.';
 const AI_EXAMPLES = ['제품 A 어디까지 왔어?', '내 마감 지난 업무 보여줘', '내 결재 뭐 있어?', '설계 변경은 어떻게 해?', '새 프로젝트 만들어줘', '세부 할 일 추가해줘'];
 function cutLabel(s, n){ n = n || 26; s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length <= n) return s;
   let c = s.slice(0, n); const sp = c.lastIndexOf(' '); if (sp >= n * 0.5) c = c.slice(0, sp);
@@ -2635,7 +2636,7 @@ function askRender(pending){
   if (!askLog.length && !pending) {
     const h = document.createElement('div'); h.className = 'aihelp';
     const t = document.createElement('b'); t.textContent = '이렇게 물어보세요';
-    const s = document.createElement('span'); s.className = 'mini'; s.style.color = 'var(--ink)'; s.textContent = sampler || aiState === 'wait' ? 'AI가 찾아서 프로젝트 흐름 화면에 열어 주고, 내 업무 목록에 표시해 줘요. 새 프로젝트와 세부 할 일(추가·고치기·지우기)은 여기서 말로 할 수 있어요. 확인 카드에서 [네]를 눌러야 저장돼요. 승인이나 마감일 변경 같은 다른 저장은 화면의 버튼으로 해요.' : '지금은 AI를 쓸 수 없어요. 이름을 쓰면 맞는 업무, 프로젝트, 제품을 찾아 드려요. "새 프로젝트 만들어줘", "할 일 추가해줘"라고 쓰면 확인 카드가 떠요.';
+    const s = document.createElement('span'); s.className = 'mini'; s.style.color = 'var(--ink)'; s.textContent = sampler || aiState === 'wait' ? 'AI가 찾아서 프로젝트 흐름 화면에 열어 주고, 내 업무 목록에 표시해 줘요. 새 프로젝트와 세부 할 일(추가·고치기·지우기)은 여기서 말로 할 수 있어요. 확인 카드에서 [네]를 눌러야 저장돼요. 승인이나 마감일 변경 같은 다른 저장은 화면의 버튼으로 해요.' : (AI_SOON ? 'AI 대화창은 1월 2일부터 열려요. 그때까지는 이름을 쓰면' : '지금은 AI를 쓸 수 없어요. 이름을 쓰면') + ' 맞는 업무, 프로젝트, 제품을 찾아 드려요. "새 프로젝트 만들어줘", "할 일 추가해줘"라고 쓰면 확인 카드가 떠요.';
     const row = document.createElement('div'); row.className = 'aichips';
     AI_EXAMPLES.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sm ghost'; b.textContent = q; b.dataset.act = 'aiAsk'; b.dataset.q = q; row.append(b); });
     h.append(t, s, row); box.append(h); return; }
