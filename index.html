@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head><body>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=1e69bc225f"></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bazwork.theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}window.BAZ_DEPTS=['개발','품질','생산','구매','영업','경영'];</script><script src="./config.js?v=d05b2682e7"></script>
 <title>업무관리 시스템</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -521,7 +521,7 @@ button.t2grp{cursor:pointer}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="./web.js?v=1e69bc225f"></script>
+<script src="./web.js?v=d05b2682e7"></script>
 
 <script>
 (() => {
@@ -579,7 +579,7 @@ const qtyTxt = q => /^\s*\d+\s*$/.test(String(q ?? '')) ? `${String(q).trim()}�
 const list = c => Object.entries(S[c]).map(([id, d]) => ({ id, ...d }));
 
 const myPid = () => { if (actAs && S.people[actAs]) return actAs; const e = Object.entries(S.people).find(([,p]) => p.uid && p.uid === myUid); return e ? e[0] : null; };
-function pname(pid){ const p = S.people[pid]; if (!p) return pid ? '삭제된 사람' : '미정'; if (p.uid) return (profiles[p.uid] && profiles[p.uid].name) || p.name || '이름 없음'; return p.name || '이름 없음'; }
+function pname(pid){ const p = S.people[pid]; if (!p) return pid ? '삭제된 사람' : '미정'; if (p.ord != null && p.name) return p.name; if (p.uid) return (profiles[p.uid] && profiles[p.uid].name) || p.name || '이름 없음'; return p.name || '이름 없음'; }
 function plabel(pid){ const p = S.people[pid]; if (!p) return pid ? '삭제된 사람' : '미정'; return `${ptag(p)} ${pname(pid)}`; }
 function ptag(p){ if (p.role === 'ceo') return '대표'; if (p.role !== 'head' && p.role !== 'dir') return p.dept || '부서 없음'; const t = String(p.title || '').split(' · ')[0] || (p.role === 'dir' ? '부문장' : '책임자'); return t.startsWith(p.dept) ? t : `${(p.role === 'head' && p.team) || p.dept} ${t}`; }
 function short(pid){ return plabel(pid); }
